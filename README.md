@@ -1,6 +1,6 @@
 # Cross-Court or Down the Line? Testing the Reasons Models Give for Tennis Shots
 
-What seventeen models, a language model and a physics coach say about tennis shot choice. This repository holds the code, notebooks and results behind the paper: [paper/paper.pdf](paper/paper.pdf).
+What seventeen models, a language model and a physics coach say about tennis shot choice. This repository holds the code, the notebooks, the results and the full technical report with all settings, checks and further results: [paper/paper.pdf](paper/paper.pdf), 31 pages. A short paper about the main results is in preparation.
 
 **The question.** A model says where the next tennis shot goes and why. Is the "why" right? Seventeen models forecast 1.8 million charted shots of professional men and women from 2023 to 2026. We test their reasons on samples of these shots and on simulated players whose reasons are known, and then turn to the filmed shots of one amateur.
 
@@ -17,7 +17,7 @@ What seventeen models, a language model and a physics coach say about tennis sho
 
 | Folder | What it holds |
 | --- | --- |
-| `paper/` | LaTeX source, figures, `paper.pdf`. Every number comes from `numbers.tex`, which is written from the result files |
+| `paper/` | The technical report: LaTeX source, figures, `paper.pdf`. Every number comes from `numbers.tex`, which is written from the result files |
 | `notebooks/` | Seven notebooks with the numbers and figures of each part, already run, and [`08_check_it_yourself.ipynb`](notebooks/08_check_it_yourself.ipynb), which works out the main numbers in a few lines from the small files in `check_data/`. It [opens in Google Colab](https://colab.research.google.com/github/Vismit-Labs/tennis-shot-reasons/blob/main/notebooks/08_check_it_yourself.ipynb), nothing has to be installed |
 | `code/` | Everything that was run, see below |
 | `out/`, `out_w/` | Result files for men and women. Tables with single shots are left out; they are rebuilt from the charts |
