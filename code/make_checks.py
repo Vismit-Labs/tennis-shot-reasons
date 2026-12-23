@@ -27,9 +27,11 @@ def write(table, name):
 
 def shots():
     """All training shots and all test shots; the test shots with the best model's first guess."""
+    players = pd.read_csv(O + 'players.csv').set_index('id').name
     for name, file in (('train', '1_training_shots.csv.gz'), ('test', '2_test_shots.csv.gz')):
-        rows = pd.read_parquet(f'{O}{name}.parquet', columns=['kind', 'dir1', 'y'])
-        table = pd.DataFrame({'stroke': np.array(KINDS)[rows.kind],
+        rows = pd.read_parquet(f'{O}{name}.parquet', columns=['who', 'kind', 'dir1', 'y'])
+        table = pd.DataFrame({'hitter': players.reindex(rows.who).values,
+                              'stroke': np.array(KINDS)[rows.kind],
                               'came_to': DIRECTION[rows.dir1],
                               'went_to': DIRECTION[rows.y]})
         if name == 'test':

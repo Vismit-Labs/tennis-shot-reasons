@@ -28,7 +28,7 @@ folder = here if os.path.exists(here) else online'''),
 
     ('text', '''## 1. How far does a simple table get?
 
-First, look at the shots the models learned from. Each row is one shot: the stroke, the side the ball came to, and the side it went to. The sides are named after a right-hander: his forehand side, the middle, his backhand side.'''),
+First, look at the shots the models learned from. Each row is one shot: who hit it, the stroke, the side the ball came to, and the side it went to. The sides are named after a right-hander: his forehand side, the middle, his backhand side.'''),
     ('code', '''learn = pd.read_csv(folder + '1_training_shots.csv.gz')
 print(len(learn), 'shots')
 learn.head()'''),
@@ -90,6 +90,52 @@ print(f"usual way:  {usual:.3f}")
 print(f"fairer way: {fairer:.3f}")
 print(f"the usual way makes it look {usual / fairer:.1f} times as important")'''),
     ('text', '**The paper says:** 0.083, 0.013 and 6.2 times for this model, and between five and eight times for the twelve models.'),
+
+    ('text', '''### Do not trust the file? Train a model of your own
+
+This box does the whole thing again with a new and much smaller model, from the shots above. The habits of each player (how often he goes to each side with this stroke from this side) come from the first half of the training shots. The model learns from the second half. It takes about half a minute.'''),
+    ('code', '''from sklearn.ensemble import HistGradientBoostingClassifier
+
+sides = ['backhand side', 'forehand side', 'middle']
+first, second = learn[:len(learn) // 2], learn[len(learn) // 2:]
+
+counts = first.groupby(['hitter', 'stroke', 'came_to']).went_to.value_counts().unstack(fill_value=0)[sides]
+everybody = first.groupby(['stroke', 'came_to']).went_to.value_counts(normalize=True).unstack()[sides]
+
+def habits(hitter, stroke, came_to):
+    own = counts.reindex(pd.MultiIndex.from_arrays([hitter, stroke, came_to])).fillna(0).to_numpy()
+    all_players = everybody.reindex(pd.MultiIndex.from_arrays([stroke, came_to])).to_numpy()
+    return (own + 60 * all_players) / (own.sum(axis=1, keepdims=True) + 60)     # with few shots, lean on all players
+
+strokes = sorted(learn.stroke.unique())
+
+def what_the_model_sees(stroke, came_to, habit):
+    return np.column_stack([stroke.map(strokes.index), came_to.map(sides.index), habit])
+
+model = HistGradientBoostingClassifier(random_state=0)
+model.fit(what_the_model_sees(second.stroke, second.came_to, habits(second.hitter, second.stroke, second.came_to)), second.went_to)
+print('the model is trained')'''),
+    ('text', 'Now both ways of asking, on 100,000 test shots.'),
+    ('code', '''some = test.sample(100_000, random_state=1).reset_index(drop=True)
+truth = some.went_to.map(list(model.classes_).index).to_numpy()
+
+def score(habit):
+    p = model.predict_proba(what_the_model_sees(some.stroke, some.came_to, habit))
+    return -np.log(p[np.arange(len(some)), truth]).mean()
+
+real = habits(some.hitter, some.stroke, some.came_to)
+
+# the usual way: the habit numbers are shuffled between the shots
+usual = score(random.permutation(real)) - score(real)
+
+# the fairer way: another real player, with his habits for the same stroke from the same side
+another = some.hitter.sample(frac=1, random_state=2).reset_index(drop=True)
+fairer = score(habits(another, some.stroke, some.came_to)) - score(real)
+
+print(f"usual way:  {usual:.3f}")
+print(f"fairer way: {fairer:.3f}")
+print(f"the usual way makes it look {usual / fairer:.0f} times as important")'''),
+    ('text', '**What you should see:** the usual way gives "who is playing" many times the weight of the fairer way. The numbers are not the ones in the paper, because this small model knows only the stroke, the side and the habits.'),
 
     ('text', '''## 4. GPT-5.4
 
