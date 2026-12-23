@@ -70,4 +70,7 @@ The pictures in `scene/` also need the web app, running at `http://localhost:417
 
 ## Data and licences
 
-The charts are from [The Tennis Abstract Match Charting Project](https://github.com/JeffSackmann/tennis_MatchChartingProject) by Jeff Sackmann and volunteers, CC BY-NC-SA 4.0. Everything derived from them here is under the same licence. The videos are private because another person appears in them. The ball data taken from them carry no names and no places.
+- **Code:** everything in `code/`, `gpt/ask-gpt.mjs` and the code in the notebooks is under the [MIT licence](LICENSE).
+- **Data and results:** the charts are from [The Tennis Abstract Match Charting Project](https://github.com/JeffSackmann/tennis_MatchChartingProject) by Jeff Sackmann and volunteers, CC BY-NC-SA 4.0. Everything derived from them here is under the same licence, see [LICENSE-DATA.md](LICENSE-DATA.md).
+- **Paper:** the MIT licence does not cover the text of the paper.
+- **Film:** the videos are private because another person appears in them. The ball data taken from them carry no names and no places.
