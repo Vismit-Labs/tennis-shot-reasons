@@ -1,0 +1,186 @@
+\section{All scores}
+\label{app:cuts}
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Scores of all models on the test years. Log loss with its 95\% interval, accuracy in \%, macro F1, Brier score and expected calibration error (mean over the three classes) for men; log loss and accuracy for women. The nearest neighbours were tested on 200{,}000 shots.}
+\label{tab:models}
+\setlength{\tabcolsep}{4.4pt}\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{Men} & \multicolumn{2}{c}{Women} \\ \cmidrule(lr){2-7}\cmidrule(l){8-9}
+Model & Log loss & 95\% interval & Right & F1 & Brier & ECE & Log loss & Right \\
+\midrule
+Overall shares & 1.0801 & 1.0786--1.0815 & 42.0 & 0.197 & 0.654 & 0.0115 & 1.0966 & 36.3 \\
+Frequency table & 1.0323 & 1.0307--1.0340 & 46.9 & 0.398 & 0.624 & 0.0109 & 1.0569 & 44.0 \\
+Markov table & 1.0069 & 1.0052--1.0087 & 49.1 & 0.431 & 0.609 & 0.0106 & 1.0353 & 46.0 \\
+Naive Bayes & 1.7279 & 1.7208--1.7349 & 46.7 & 0.456 & 0.808 & 0.2233 & 1.7888 & 45.4 \\
+Logistic regression & 0.9899 & 0.9882--0.9915 & 50.4 & 0.464 & 0.598 & 0.0069 & 1.0181 & 47.7 \\
+k nearest neighbours & 1.0005 & 0.9980--1.0028 & 49.6 & 0.444 & 0.604 & 0.0042 & 1.0279 & 46.9 \\
+Decision tree & 0.9994 & 0.9977--1.0012 & 49.8 & 0.458 & 0.603 & 0.0117 & 1.0282 & 47.0 \\
+Random forest & 0.9860 & 0.9843--0.9877 & 50.9 & 0.459 & 0.595 & 0.0082 & 1.0170 & 48.0 \\
+Extra trees & 0.9810 & 0.9793--0.9827 & 51.2 & 0.461 & 0.592 & 0.0078 & 1.0130 & 48.3 \\
+Explainable boosting & 0.9879 & 0.9862--0.9896 & 50.6 & 0.469 & 0.597 & 0.0103 & 1.0179 & 47.8 \\
+Histogram boosting & 0.9778 & 0.9761--0.9794 & 51.4 & 0.477 & 0.590 & 0.0062 & 1.0104 & 48.5 \\
+XGBoost & 0.9781 & 0.9764--0.9798 & 51.4 & 0.475 & 0.590 & 0.0068 & 1.0102 & 48.5 \\
+LightGBM & 0.9767 & 0.9750--0.9784 & 51.5 & 0.477 & 0.589 & 0.0064 & 1.0097 & 48.5 \\
+CatBoost & 0.9777 & 0.9760--0.9794 & 51.5 & 0.474 & 0.590 & 0.0051 & 1.0095 & 48.5 \\
+Perceptron (MLP) & 0.9750 & 0.9732--0.9767 & 51.6 & 0.476 & 0.588 & 0.0039 & 1.0083 & 48.6 \\
+Recurrent (GRU) & 0.9748 & 0.9731--0.9765 & 51.7 & 0.477 & 0.588 & 0.0046 & 1.0085 & 48.6 \\
+Transformer & 0.9750 & 0.9732--0.9767 & 51.6 & 0.477 & 0.588 & 0.0047 & 1.0085 & 48.6 \\
+Mean of the five best & 0.9736 & 0.9719--0.9753 & 51.8 & 0.478 & 0.587 & 0.0051 & 1.0069 & 48.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Log loss by year, surface, stroke and length of rally (men). The last column is the share of right first guesses of the mean of five models, in \%.}
+\label{tab:cuts}
+\setlength{\tabcolsep}{4.4pt}\begin{tabular}{@{}lrccccccc@{}}
+\toprule
+Shots & Number & Table & Logistic & LightGBM & MLP & GRU & Mean of five & Right \\
+\midrule
+Year 2023 & 308{,}036 & 1.034 & 0.987 & 0.973 & 0.972 & 0.971 & 0.970 & 52.0 \\
+Year 2024 & 349{,}219 & 1.032 & 0.990 & 0.977 & 0.975 & 0.975 & 0.974 & 51.8 \\
+Year 2025 & 262{,}421 & 1.031 & 0.990 & 0.977 & 0.976 & 0.976 & 0.974 & 51.7 \\
+Year 2026 & 210{,}653 & 1.032 & 0.993 & 0.980 & 0.978 & 0.978 & 0.976 & 51.5 \\
+Hard court & 696{,}458 & 1.034 & 0.990 & 0.978 & 0.976 & 0.976 & 0.975 & 51.7 \\
+Clay & 326{,}988 & 1.023 & 0.982 & 0.968 & 0.966 & 0.967 & 0.965 & 52.5 \\
+Grass & 106{,}883 & 1.050 & 1.010 & 0.995 & 0.993 & 0.993 & 0.991 & 50.1 \\
+Forehand drive & 521{,}740 & 1.045 & 1.007 & 0.995 & 0.994 & 0.993 & 0.993 & 49.3 \\
+Backhand drive & 384{,}520 & 1.020 & 0.983 & 0.974 & 0.972 & 0.972 & 0.971 & 52.7 \\
+Forehand slice & 38{,}871 & 1.051 & 0.992 & 0.973 & 0.973 & 0.973 & 0.971 & 53.4 \\
+Backhand slice & 85{,}471 & 1.034 & 0.968 & 0.955 & 0.955 & 0.953 & 0.952 & 53.9 \\
+At the net & 60{,}421 & 1.040 & 0.961 & 0.929 & 0.925 & 0.926 & 0.922 & 58.8 \\
+Shot 3 & 263{,}138 & 1.029 & 0.985 & 0.963 & 0.959 & 0.959 & 0.958 & 52.2 \\
+Shot 4 & 196{,}936 & 1.047 & 1.008 & 0.996 & 0.995 & 0.995 & 0.994 & 49.9 \\
+Shots 5 to 8 & 425{,}780 & 1.032 & 0.987 & 0.977 & 0.976 & 0.976 & 0.974 & 52.0 \\
+Shots 9 to 14 & 188{,}783 & 1.026 & 0.987 & 0.978 & 0.977 & 0.976 & 0.975 & 52.3 \\
+Shot 15 or later & 55{,}692 & 1.023 & 0.979 & 0.969 & 0.967 & 0.966 & 0.965 & 52.8 \\
+Left-hander & 101{,}099 & 1.053 & 1.005 & 0.989 & 0.988 & 0.988 & 0.986 & 50.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{First factor of a shot, by model: share of 2{,}000 explained shots (\%) for men and for women. Side: incoming side; Last: the hitter's own last shot; Ball: incoming ball; Play.: players; Hab.: habits in this match. The other six factors come first in under one shot in a hundred. The two forests were not asked on the women's charts, to save time.}
+\label{tab:first}
+\setlength{\tabcolsep}{2.6pt}\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{Men} & \multicolumn{6}{c}{Women} \\ \cmidrule(lr){2-7}\cmidrule(l){8-13}
+Model & Side & Stroke & Last & Ball & Play. & Hab. & Side & Stroke & Last & Ball & Play. & Hab. \\
+\midrule
+Logistic regression & 45 & 33 & 15 & 3 & 4 & 0 & 30 & 47 & 15 & 5 & 2 & 1 \\
+Decision tree & 44 & 35 & 9 & 7 & 4 & 1 & 26 & 53 & 11 & 7 & 3 & 1 \\
+Random forest & 44 & 37 & 10 & 5 & 3 & 0 & -- & -- & -- & -- & -- & -- \\
+Extra trees & 40 & 36 & 14 & 5 & 5 & 0 & -- & -- & -- & -- & -- & -- \\
+Explainable boosting & 50 & 26 & 15 & 5 & 4 & 0 & 31 & 46 & 15 & 5 & 2 & 1 \\
+Histogram boosting & 44 & 31 & 15 & 6 & 3 & 0 & 30 & 47 & 15 & 6 & 1 & 1 \\
+XGBoost & 44 & 32 & 14 & 6 & 4 & 0 & 29 & 49 & 14 & 6 & 1 & 1 \\
+LightGBM & 43 & 33 & 14 & 6 & 3 & 0 & 29 & 49 & 14 & 6 & 1 & 1 \\
+CatBoost & 46 & 31 & 14 & 5 & 3 & 0 & 28 & 50 & 14 & 6 & 1 & 2 \\
+Perceptron (MLP) & 45 & 26 & 20 & 6 & 3 & 1 & 30 & 44 & 15 & 7 & 1 & 2 \\
+Recurrent (GRU) & 42 & 27 & 21 & 6 & 3 & 1 & 35 & 39 & 16 & 6 & 1 & 2 \\
+Transformer & 45 & 29 & 15 & 8 & 2 & 1 & 32 & 45 & 14 & 7 & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{Simulated players with known rules. Exc.: log loss above the best possible. Fac. and Col.: share of shots (\%) for which the model names the first factor that the rule itself gives, when whole factors are exchanged and when single columns are asked and added up. Exch. and Perm.: rise in log loss, in thousandths, credited to who is playing when the players are exchanged and when their columns are permuted; the true value is zero.}
+\label{tab:truth}
+\setlength{\tabcolsep}{2.3pt}\begin{tabular}{@{}lccccccccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Geometry} & \multicolumn{5}{c}{Body and score} & \multicolumn{5}{c}{Patterns and habits} \\ \cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
+Model & Exc. & Fac. & Col. & Exch. & Perm. & Exc. & Fac. & Col. & Exch. & Perm. & Exc. & Fac. & Col. & Exch. & Perm. \\
+\midrule
+A perfect copy of the rule & 0 & 98 & 97 & 0 & 0 & 0 & 87 & 87 & 0 & 0 & 0 & 84 & 90 & 0 & 0 \\
+\addlinespace
+Naive Bayes & 1.154 & 33 & 5 & -12.8 & -260.8 & 0.381 & 50 & 41 & -4.7 & -95.0 & 1.154 & 60 & 17 & 15.2 & -187.0 \\
+Logistic regression & 0.001 & 97 & 97 & 0.0 & 0.8 & 0.005 & 86 & 87 & 0.0 & 0.0 & 0.024 & 78 & 89 & 0.0 & 0.3 \\
+Decision tree & 0.003 & 95 & 96 & 0.0 & 0.5 & 0.017 & 80 & 81 & -0.3 & 1.0 & 0.016 & 79 & 87 & 0.7 & 10.5 \\
+Random forest & 0.004 & 93 & 90 & 0.0 & 13.5 & 0.007 & 81 & 76 & -0.3 & 3.6 & 0.011 & 74 & 87 & 0.2 & 22.6 \\
+Explainable boosting & 0.001 & 97 & 96 & 0.0 & 5.8 & 0.002 & 88 & 88 & 0.0 & 0.3 & 0.017 & 79 & 89 & 0.6 & 12.2 \\
+XGBoost & 0.002 & 97 & 96 & 0.4 & 6.4 & 0.002 & 86 & 86 & 0.1 & 1.0 & 0.007 & 82 & 89 & 0.1 & 8.7 \\
+LightGBM & 0.002 & 97 & 95 & 0.2 & 9.5 & 0.003 & 86 & 86 & 0.1 & 1.1 & 0.006 & 82 & 90 & 0.2 & 6.4 \\
+CatBoost & 0.001 & 97 & 96 & 0.1 & 5.2 & 0.002 & 87 & 88 & -0.1 & 0.4 & 0.004 & 81 & 91 & 0.0 & 2.5 \\
+Perceptron (MLP) & 0.002 & 97 & 96 & 0.2 & 2.2 & 0.004 & 87 & 89 & 0.1 & 0.3 & 0.003 & 81 & 90 & -0.1 & 2.3 \\
+Recurrent (GRU) & 0.002 & 97 & -- & 0.2 & 2.5 & 0.004 & 87 & -- & 0.4 & 0.7 & 0.003 & 81 & -- & 0.0 & 0.7 \\
+Transformer & 0.002 & 97 & -- & 0.4 & 4.6 & 0.004 & 88 & -- & 0.0 & 0.3 & 0.003 & 83 & -- & 0.1 & 3.1 \\
+\addlinespace
+Chance & -- & 53 & 53 & -- & -- & -- & 30 & 30 & -- & -- & -- & 39 & 76 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{What a rule for the direction would bring: points won in 100 against the shots as played, for one shot at a time, and the share of all shots (\%) it would change. ``Better'' and ``best'' follow the value model. Baseline drives of 2019 to 2026, 1{,}498{,}222 by men and 945{,}646 by women.}
+\label{tab:rules}
+\setlength{\tabcolsep}{2.4pt}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Men} & \multicolumn{3}{c}{Women} \\ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+Rule & Gain & 95\% interval & Changed & Gain & 95\% interval & Changed \\
+\midrule
+Every ball: best of the three directions & +1.62 & +1.49 to +1.76 & 63 & +2.05 & +1.89 to +2.21 & 65 \\
+Every ball: most usual direction & +0.95 & +0.86 to +1.04 & 49 & +0.92 & +0.81 to +1.02 & 52 \\
+Every ball: the middle & $-$4.68 & $-$4.86 to $-$4.50 & 74 & $-$4.47 & $-$4.65 to $-$4.27 & 70 \\
+Middle balls: to the better side & +1.33 & +1.27 to +1.39 & 26 & +1.67 & +1.58 to +1.76 & 30 \\
+Side balls: to the better side & +0.29 & +0.20 to +0.38 & 37 & +0.38 & +0.28 to +0.47 & 35 \\
+Side balls: the same, if it adds over 1 point & +0.15 & +0.12 to +0.17 & 5 & +0.06 & +0.04 to +0.08 & 2 \\
+Side balls: not where the last shot went & +0.17 & +0.11 to +0.24 & 19 & +0.19 & +0.13 to +0.25 & 16 \\
+Side balls: always the diagonal & $-$0.05 & $-$0.09 to $-$0.01 & 14 & $-$0.01 & $-$0.05 to +0.04 & 13 \\
+Side balls: always down the line & $-$0.04 & $-$0.14 to +0.05 & 31 & $-$0.13 & $-$0.23 to $-$0.03 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{GPT-5.4 and trained models on the same shots: log loss, accuracy in \%, and the gap in log loss to the MLP.}
+\label{tab:gpt}
+\setlength{\tabcolsep}{4.4pt}\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Way of asking & Shots & Log loss & 95\% interval & Right & Table & Logistic & LightGBM & MLP & Gap \\
+\midrule
+Plain question, all shots & 999 & 1.027 & 1.001--1.055 & 49.0 & 1.036 & 0.999 & 0.989 & 0.987 & +0.040 \\
+Plain question & 299 & 1.037 & 0.987--1.086 & 47.5 & 1.016 & 1.018 & 0.992 & 0.988 & +0.049 \\
+Without names & 299 & 1.041 & 0.990--1.089 & 46.5 & 1.016 & 1.018 & 0.992 & 0.988 & +0.053 \\
+More reasoning & 296 & 1.022 & 0.976--1.069 & 49.0 & 1.015 & 1.013 & 0.986 & 0.981 & +0.042 \\
+Base rates given & 299 & 1.026 & 0.982--1.070 & 48.8 & 1.016 & 1.018 & 0.992 & 0.988 & +0.039 \\
+24 worked examples & 299 & 1.021 & 0.975--1.068 & 48.2 & 1.016 & 1.018 & 0.992 & 0.988 & +0.034 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Great players and the ends of the list of 53 players with at least sixty charted matches, from the easiest to the hardest to foresee. The gain from knowing the players and today's habits is in thousandths of a nat. The last two columns: points in 100 that the best direction of the value model would add where it adds more than one.}
+\label{tab:players}
+\setlength{\tabcolsep}{4.4pt}\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Player & Rank & Matches & Log loss & Right & Gain & Value left & 95\% interval \\
+\midrule
+Lleyton Hewitt & 1 & 131 & 0.853 & 60.8 & 40 &  &  \\
+Andre Agassi & 2 & 150 & 0.866 & 61.7 & 25 & +1.4 & +1.0 to +1.7 \\
+Pete Sampras & 3 & 154 & 0.902 & 58.3 & 12 & +0.7 & +0.1 to +1.4 \\
+Juan Martin Del Potro & 4 & 155 & 0.916 & 56.4 & 23 & +1.6 & +1.2 to +2.1 \\
+Yevgeny Kafelnikov & 5 & 61 & 0.917 & 57.9 & 14 &  &  \\
+David Ferrer & 6 & 75 & 0.917 & 56.1 & 32 & +1.3 & +0.7 to +1.7 \\
+Daniil Medvedev & 12 & 301 & 0.935 & 55.5 & 26 & +1.0 & +0.7 to +1.3 \\
+Carlos Alcaraz & 19 & 241 & 0.949 & 54.6 & 15 & +1.3 & +0.9 to +1.7 \\
+Andy Murray & 26 & 255 & 0.955 & 54.1 & 18 & +1.3 & +1.0 to +1.6 \\
+Rafael Nadal & 36 & 427 & 0.970 & 52.1 & 29 & +1.3 & +1.1 to +1.5 \\
+Jannik Sinner & 39 & 320 & 0.973 & 51.0 & 15 & +1.5 & +1.2 to +1.8 \\
+Novak Djokovic & 40 & 573 & 0.977 & 50.7 & 15 & +1.2 & +1.1 to +1.4 \\
+Stan Wawrinka & 42 & 141 & 0.979 & 51.2 & 15 & +1.8 & +1.4 to +2.2 \\
+Denis Shapovalov & 48 & 90 & 0.986 & 51.3 & 19 &  &  \\
+Lorenzo Musetti & 49 & 136 & 0.987 & 50.4 & 16 &  &  \\
+Nikolay Davydenko & 50 & 69 & 0.991 & 49.4 & 12 &  &  \\
+Hubert Hurkacz & 51 & 360 & 0.994 & 50.4 & 21 &  &  \\
+Joao Fonseca & 52 & 64 & 1.001 & 47.8 & 11 &  &  \\
+Roger Federer & 53 & 745 & 1.001 & 49.2 & 12 & +1.6 & +1.4 to +1.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

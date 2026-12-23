@@ -1,0 +1,41 @@
+\FloatBarrier
+\section{Discussion}
+
+\subsection{What follows}
+
+\paragraph{For people who explain models.}
+A column can hold the average of an entity for a situation: a player's cross-court share with this stroke, a customer's usual spend in this category, a patient's usual value on this ward. Such a column belongs to the entity and to the situation. Shuffling it, or giving it a Shapley value of its own, credits the entity with both. When the table behind the column is at hand, one can exchange the entity and look the column up again, at no extra cost. We show this on one task with one kind of encoding. It is not a general method, and it does not apply where no such table exists.
+
+Agreement between models also needs yardsticks. Two models that name the same first factor in nine shots out of ten sound convincing, but chance alone gives one in three here. And agreement does not show that a reason is right. On our simulated players the models agreed with each other and, asked by single columns, still gave weight to a factor that played no part.
+
+\paragraph{For people who use language models as analysts.}
+The stated reason of GPT-5.4 named something that often matters, so for a single shot it sounded right. What gave it away was that the reason hardly changed from shot to shot while the factor that moved the answer did. Exchanging one factor at a time brings this to light with a few hundred questions. The check needs no access to the model's inside.
+
+\paragraph{For tennis.}
+In these charts the direction of a professional's shot follows mostly from the stroke, the ball that comes and the hitter's own shot before. Score, momentum and the shots already hit hardly show in it. Between the two sides of the court we find no sign that players choose badly on average. For the amateur the lesson is about the order of work. What a coach should tell him depends on how much his shots scatter and on what a short ball costs him at his level. Both can be measured on court, and should be, before anybody gives advice.
+
+\subsection{Limits}
+
+\begin{itemize}
+\item \textbf{Charts are coarse.} There are three directions, no positions and no speeds. A model with tracking data would forecast better, and some of its reasons would differ.
+\item \textbf{The stroke is taken as given.} A player chooses stroke and direction together. We forecast the direction once the stroke is known. Without the stroke the log loss rises by \ablStroke{} nats.
+\item \textbf{Direction is where the ball went.} A shot aimed at the middle and pulled wide counts as a side. This matters little for the forecasts and more for the values.
+\item \textbf{Volunteers choose what to chart.} Top players, late rounds and televised matches are over-represented.
+\item \textbf{Values rest on an assumption.} The charts do not hold the hitter's position or the pace of the ball. Section~\ref{sec:value} shows how little hidden influence would be enough to change the results.
+\item \textbf{Shapley values answer one question among several.} We average over other shots as they occur; another baseline would give other numbers. Our ways to weigh a factor over many shots answer different questions and give different orders. They agree that score, momentum, physical load and conditions hardly count.
+\item \textbf{The simulated players are simple.} Three rules cannot stand for every way in which a real player decides.
+\item \textbf{One language model, mostly asked with low effort.} GPT-5.4 is closed and will be replaced. The charts are public, so it may have seen earlier matches.
+\item \textbf{One amateur, one film.} The balls describe eleven minutes of one evening. No bounce or speed was checked against a measured one, and the coach's idea of a good position is ours.
+\end{itemize}
+
+\section{Conclusion}
+
+We asked very different models the same question about more than a million tennis shots. They forecast equally well, and when they were asked about whole factors, most of the time they gave the same reason. The usual way of asking gave a wrong picture: it made who is playing look \rawRange{} times as important as exchanging the players does, and it gave weight to the players even where they played no part. A language model wrote fluent reasons that hardly depended on the shot. For a reader of such reasons, the practical advice is short. Test them on cases with a known answer, compare them with chance, and exchange what belongs together as a whole.
+
+\section*{Data, code and tools}
+
+The charts come from The Tennis Abstract Match Charting Project by Jeff Sackmann and its volunteers, under the CC BY-NC-SA 4.0 licence. The repository (\url{\repo}) holds the plan, the code, the notebooks, the result files behind the tables and figures, and all questions to the language model with its answers. Tables derived from the charts are shared under the licence of the charts. The films stay private, since another person appears in them. The ball data derived from them are included, without names and places.
+
+\paragraph{Ethics.} The professionals' data are public records of public matches. The amateur is the author. Nobody else is identified.
+
+\paragraph{Use of AI tools.} An AI assistant (Claude, Anthropic) wrote most of the analysis code, ran the experiments and drafted the text and figures under the author's direction. A second instance of the same assistant checked the code against the charts, and a third read a draft as a critic; both led to the changes listed in Appendix~\ref{app:changes}. A smaller model of the same maker compared the printed numbers with the result files. This is not the same as a check by independent people. GPT-5.4 is a subject of the study and wrote no part of it. The author set the questions, supplied the films, has read and checked the paper, and answers for all of it.

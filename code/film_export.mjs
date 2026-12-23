@@ -1,0 +1,12 @@
+// The filmed rallies as rows: what each ball was like, where it went, and what the physics coach says about it.
+import { writeFileSync } from 'node:fs';
+import { advices } from '../../athelete_app/src/replay/verdict.js';
+import { filmList, relive } from '../../athelete_app/src/replay/film.js';
+const L = filmList(), adv = new Map(advices().map(x => [x.n, x.a])), rows = [];
+const crossing = f => { // where the ball crosses (or would cross) the line at the far end, in the hitter's measure; null if it never gets over the net
+  const p = f.path; for (let i = 1; i < p.length; i++) if (p[i - 1][2] > -11.885 && p[i][2] <= -11.885) { const k = (p[i - 1][2] + 11.885) / (p[i - 1][2] - p[i][2]); return p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k; }
+  const land = f.hits[0]?.at; if (!land || land[2] > 0) return null; const q = p[Math.min(p.length - 1, Math.round(f.hits[0].t / f.dt))], a = p[Math.max(0, Math.round(f.hits[0].t / f.dt) - 8)]; return q[0] + ((q[0] - a[0]) / (q[2] - a[2])) * (-11.885 - q[2]); };
+L.rallies.forEach((_, i) => { const r = relive(L, i, { height: 1.83 }); r.hits.forEach((h, k) => { const v = h.flight.path[1].map((x, j) => (x - h.flight.path[0][j]) / h.flight.dt), sp = Math.hypot(...v), land = h.flight.hits[0]?.at, a = h.shot ? adv.get(h.shot) : null;
+  rows.push({ rally: i, i: k, who: h.who, kind: h.kind, feed: !!h.feed, shot: h.shot ?? null, seen: h.seen, open: h.open ?? 0, t: h.t, x: h.at[0], y: h.at[1], z: h.at[2], kmh: sp * 3.6, up: Math.asin(v[1] / sp), side: Math.atan2(v[0], -v[2]), rpm: h.rpm, land_x: land?.[0] ?? null, land_z: land?.[2] ?? null, cross: crossing(h.flight), net: h.flight.netted,
+    ...(a ? { came: a.came, run: a.run, time: a.time, run_speed: a.hard.speed, hard: a.hard.height * a.hard.run * a.hard.pace, foe_x: a.foe.x, bounce_z: a.bounce?.[2] ?? null, best_aim: a.best.aim, best_way: a.best.way, best_kmh: a.best.kmh, best_up: a.best.up, best_side: a.best.side, best_in: a.best.in, best_win: a.best.win, best_x: a.best.spread.x, best_deep: a.best.deep, played_in: a.played?.in ?? null, played_win: a.played?.win ?? null, played_aim: a.played?.aim ?? null, gain: a.gain, all: a.all.map(o => [o.aim, o.way, +o.in.toFixed(3), +o.win.toFixed(3), +o.spread.x.toFixed(2), +o.deep.toFixed(2)]) } : {}) }); }); });
+writeFileSync(new URL('../out/film_rows.json', import.meta.url), JSON.stringify(rows)); console.log(rows.length, 'hits;', rows.filter(r => r.best_aim).length, 'answered; crossing known', rows.filter(r => r.cross != null).length);

@@ -1,0 +1,762 @@
+id,name
+0,Agnieszka Radwanska
+1,Ai Sugiyama
+2,Ajla Tomljanovic
+3,Alba Carrillo Marin
+4,Aleksandra Krunic
+5,Aleksandra Wozniak
+6,Alevtina Ibragimova
+7,Alexa Noel
+8,Alexandra Dulgheru
+9,Alexandra Eala
+10,Alexandra Stevenson
+11,Alexandra Vagramov
+12,Alexis Blokhina
+13,Aliaksandra Sasnovich
+14,Alice Ferlito
+15,Alice Gillan
+16,Alicia Dudeney
+17,Alicia Molik
+18,Alina Charaeva
+19,Alina Granwehr
+20,Alina Korneeva
+21,Aliona Bolsova
+22,Aliona Falei
+23,Alisa Kleybanova
+24,Alison Riske Amritraj
+25,Alison Van Uytvanck
+26,Alize Cornet
+27,Alize Lim
+28,Alla Kudryavtseva
+29,Allie Kiick
+30,Alona Bondarenko
+31,Alycia Parks
+32,Amanda Anisimova
+33,Amanda Coetzer
+34,Amandine Hesse
+35,Amarissa Kiara Toth
+36,Amarni Banks
+37,Amber Liu
+38,Amelia Paszun
+39,Amelia Rajecki
+40,Amelie Mauresmo
+41,Amina Anshba
+42,Amy Frazier
+43,An Sophie Mestach
+44,Ana Bogdan
+45,Ana Ivanovic
+46,Ana Konjuh
+47,Ana Lantigua De La Nuez
+48,Ana Vrljic
+49,Anastasia Gasanova
+50,Anastasia Kulikova
+51,Anastasia Myskina
+52,Anastasia Pavlyuchenkova
+53,Anastasia Potapova
+54,Anastasia Rodionova
+55,Anastasia Tikhonova
+56,Anastasia Zakharova
+57,Anastasiia Gureva
+58,Anastasija Cvetkovic
+59,Anastasija Sevastova
+60,Anca Alexia Todoni
+61,Andre Lukosiute
+62,Andrea Hlavackova
+63,Andrea Lazaro Garcia
+64,Andrea Petkovic
+65,Andreea Prisacariu
+66,Aneta Laboutkova
+67,Anett Kontaveit
+68,Angelina Gabueva
+69,Angelique Kerber
+70,Angella Okutoyi
+71,Anhelina Kalinina
+72,Anke Huber
+73,Ankita Raina
+74,Ann Li
+75,Anna Blinkova
+76,Anna Bondar
+77,Anna Chakvetadze
+78,Anna Kalinskaya
+79,Anna Karolina Schmiedlova
+80,Anna Kournikova
+81,Anna Lena Friedsam
+82,Anna Pushkareva
+83,Anna Tatishvili
+84,Annelin Bakker
+85,Annika Beck
+86,Annika Penickova
+87,Anouck Vrancken Peeters
+88,Anouk Koevermans
+89,Antonia Ruzic
+90,Antonia Schmidt
+91,Aoi Ito
+92,Arantxa Rus
+93,Arantxa Sanchez Vicario
+94,Aravane Rezai
+95,Arianna Zucchini
+96,Arianne Hartono
+97,Arina Rodionova
+98,Aryna Sabalenka
+99,Asa Carlsson
+100,Ashleigh Barty
+101,Ashley Kratzer
+102,Ashley Lahey
+103,Ashlyn Krueger
+104,Astra Sharma
+105,Audrey Albie
+106,Aya El Aouni
+107,Barbara Haas
+108,Barbara Schett
+109,Barbora Krejcikova
+110,Barbora Palicova
+111,Barbora Strycova
+112,Baylen Brown
+113,Beatrise Zeltina
+114,Beatriz Haddad Maia
+115,Belinda Bencic
+116,Berfu Cengiz
+117,Bernarda Pera
+118,Bethanie Mattek Sands
+119,Bianca Andreescu
+120,Bianca Jolie Fernandez
+121,Bibiane Schoofs
+122,Brenda Fruhvirtova
+123,Britt Du Pree
+124,Cadence Brace
+125,Cagla Buyukakcay
+126,Caijsa Wilda Hennemann
+127,Camila Giorgi
+128,Camila Osorio
+129,Carina Witthoeft
+130,Carla Suarez Navarro
+131,Carling Bassett Seguso
+132,Carlota Martinez Cirez
+133,Carol Zhao
+134,Carole Monnet
+135,Carolina Alves
+136,Caroline Dolehide
+137,Caroline Garcia
+138,Caroline Shao
+139,Caroline Uebelhoer
+140,Caroline Wozniacki
+141,Carson Branstine
+142,Casey Dellacqua
+143,Catherine Cartan Bellis
+144,Catherine Harrison
+145,Caty Mcnally
+146,Celine Naef
+147,Chanda Rubin
+148,Chanel Janssen
+149,Chanelle Scheepers
+150,Chelsea Fontenel
+151,Chihiro Muramatsu
+152,Chloe Beck
+153,Chloe Paquet
+154,Chris Evert
+155,Christina Mchale
+156,Claire Liu
+157,Clara Burel
+158,Clara Tauson
+159,Clarisa Fernandez
+160,Claudia Kohde Kilsch
+161,Clervie Ngounoue
+162,Coco Gauff
+163,Coco Vandeweghe
+164,Conchita Martinez
+165,Conny Perrin
+166,Cristina Bucsa
+167,Dalayna Hewitt
+168,Dalma Galfi
+169,Daniela Hantuchova
+170,Daniela Seguel
+171,Daniela Vismane
+172,Danielle Collins
+173,Danka Kovinic
+174,Daphnee Mpetshi Perricard
+175,Daria Kasatkina
+176,Daria Khomutsianskaya
+177,Daria Nazarenko
+178,Daria Saville
+179,Daria Snigur
+180,Darja Semenistaja
+181,Darja Vidmanova
+182,Darya Astakhova
+183,Dasha Lopatetskaya
+184,Dayana Yastremska
+185,Demi Schuurs
+186,Denisa Allertova
+187,Denisa Chladkova
+188,Denisa Hindova
+189,Despina Papamichail
+190,Destanee Aiava
+191,Diana Marcinkevica
+192,Diana Shnaider
+193,Diane Parry
+194,Diletta Cherubini
+195,Dinara Safina
+196,Dominika Cibulkova
+197,Dominika Salkova
+198,Dominique Monami
+199,Donna Vekic
+200,Dunja Maric
+201,Ekaterina Alexandrova
+202,Ekaterina Kazionova
+203,Ekaterina Reyngold
+204,Ekaterine Gorgodze
+205,Eleana Yu
+206,Elena Bovina
+207,Elena Dementieva
+208,Elena Gabriela Ruse
+209,Elena Giessler
+210,Elena Likhovtseva
+211,Elena Micic
+212,Elena Milovanovic
+213,Elena Pridankina
+214,Elena Ruxandra Bertea
+215,Elena Rybakina
+216,Elena Vesnina
+217,Eleni Daniilidou
+218,Elina Avanesyan
+219,Elina Svitolina
+220,Elisabetta Cocciaretto
+221,Elise Mertens
+222,Elizabeth Mandlik
+223,Elizara Yaneva
+224,Elizaveta Ianchuk
+225,Ella Mcdonald
+226,Ella Seidel
+227,Elsa Jacquemot
+228,Elvina Kalieva
+229,Emeline Dartron
+230,Emerson Jones
+231,Emiliana Arango
+232,Emily Appleton
+233,Emina Bektas
+234,Emma Lene
+235,Emma Navarro
+236,Emma Raducanu
+237,En Shuo Liang
+238,Ena Shibahara
+239,Eri Shimizu
+240,Erika Andreeva
+241,Erin Routliffe
+242,Estrella Cabeza Candela
+243,Eugenie Bouchard
+244,Eva Guerrero Alvarez
+245,Eva Lys
+246,Eva Pfaff
+247,Eva Vedder
+248,Evgeniya Rodina
+249,Evialina Laskevich
+250,Fangran Tian
+251,Fanny Stollar
+252,Federica Di Sarra
+253,Federica Urgesi
+254,Fernanda Contreras Gomez
+255,Fiona Crawley
+256,Fiona Ferro
+257,Flavia Pennetta
+258,Francesca Di Lorenzo
+259,Francesca Jones
+260,Francesca Schiavone
+261,Francisca Jorge
+262,Francoise Abanda
+263,Gabriela Andrea Knutson
+264,Gabriela Ce
+265,Gabriela Dabrowski
+266,Gabriela Lee
+267,Gabriela Sabatini
+268,Gabriella Mikaul
+269,Garbine Muguruza
+270,Georgia Pedone
+271,Georgina Garcia Perez
+272,Gigi Fernandez
+273,Gina Feistel
+274,Gisela Dulko
+275,Giulia Gatto Monticone
+276,Giuliana Olmos
+277,Grace Min
+278,Greet Minnen
+279,Guiomar Maristany Zuleta De Reales
+280,Hailey Baptiste
+281,Haley Giavara
+282,Han Shi
+283,Hana Mandlikova
+284,Hanna Chang
+285,Hannah Klugman
+286,Hanyu Guo
+287,Harmony Tan
+288,Harriet Dart
+289,Heather Watson
+290,Helena Sukova
+291,Hephzibah Oluwadare
+292,Hibah Shaikh
+293,Himeno Sakatsume
+294,Iga Swiatek
+295,Indy De Vroome
+296,Irene Burillo Escorihuela
+297,Irina Bara
+298,Irina Camelia Begu
+299,Irina Falconi
+300,Irina Khromacheva
+301,Iryna Shymanovich
+302,Isabelle Boulais
+303,Isabelle Wallace
+304,Isis Louise Van Den Broek
+305,Iva Ivanovic
+306,Iva Jovic
+307,Iva Majoli
+308,Ivana Jorovic
+309,Jada Robinson
+310,Jaimee Fourlis
+311,Jamie Hampton
+312,Jamie Loeb
+313,Jana Cepelova
+314,Jana Fett
+315,Jana Kovackova
+316,Jana Novotna
+317,Janice Tjen
+318,Jaqueline Cristian
+319,Jarmila Gajdosova
+320,Jasmine Paolini
+321,Jelena Dokic
+322,Jelena Jankovic
+323,Jelena Ostapenko
+324,Jeline Vandromme
+325,Jennifer Brady
+326,Jennifer Capriati
+327,Jessica Bouzas Maneiro
+328,Jessica Pegula
+329,Jessika Ponchet
+330,Jie Zheng
+331,Jil Teichmann
+332,Joanna Garland
+333,Joanne Zuger
+334,Jodie Burrage
+335,Johanna Konta
+336,Johanna Larsson
+337,Josy Daems
+338,Jule Niemeier
+339,Julia Avdeeva
+340,Julia Garcia Ruiz
+341,Julia Goerges
+342,Julia Grabher
+343,Julia Middendorf
+344,Julia Riera
+345,Julia Victoria Rennert
+346,Julie Belgraver
+347,Julie Gervais
+348,Julie Struplova
+349,Julieta Pareja
+350,Junhan Zhang
+351,Justine Henin
+352,Kaia Kanepi
+353,Kaitlin Quevedo
+354,Kaja Juvan
+355,Kajsa Rinaldo Persson
+356,Kamilla Bartone
+357,Kamilla Rakhimova
+358,Kanako Morisaki
+359,Karin Knapp
+360,Karina Kristina Vyrlan
+361,Karolina Muchova
+362,Karolina Pliskova
+363,Katarina Srebotnik
+364,Katarina Zavatska
+365,Katarzyna Kawa
+366,Kate Makarova
+367,Katerina Maleeva
+368,Katerina Siniakova
+369,Katerina Stewart
+370,Katerina Vankova
+371,Kateryna Baindl
+372,Kateryna Bondarenko
+373,Katherine Sebov
+374,Kathinka Von Deichmann
+375,Kathleen Kanev
+376,Kathy Rinaldi Stunkel
+377,Katie Boulter
+378,Katie Swan
+379,Katie Volynets
+380,Katja Wiersholm
+381,Katrina Scott
+382,Katy Dunne
+383,Kayla Cross
+384,Kayla Day
+385,Kiki Bertens
+386,Kim Clijsters
+387,Kimberly Birrell
+388,Kimiko Date Krumm
+389,Kirsten Flipkens
+390,Klara Koukalova
+391,Klara Vaja
+392,Kristiana Sidorova
+393,Kristie Ahn
+394,Kristina Kucova
+395,Kristina Liutova
+396,Kristina Mladenovic
+397,Kristina Penickova
+398,Kristyna Pliskova
+399,Ksenia Efremova
+400,Ksenia Pervak
+401,Kurumi Nara
+402,Kyoka Okamura
+403,Lanlana Tararudee
+404,Lara Arruabarrena
+405,Laura Mair
+406,Laura Pigossi
+407,Laura Pous Tio
+408,Laura Radakovic
+409,Laura Robson
+410,Laura Siegemund
+411,Lauren Davis
+412,Lea Ma
+413,Lena Rueffer
+414,Leolia Jeanjean
+415,Leonie Kung
+416,Lesia Tsurenko
+417,Lesley Pattinama Kerkhove
+418,Leylah Fernandez
+419,Lian Tran
+420,Lilli Tagger
+421,Lin Zhu
+422,Lina Gjorcheska
+423,Lina Glushko
+424,Lina Krasnoroutskaya
+425,Linda Fruhvirtova
+426,Linda Klimovicova
+427,Linda Noskova
+428,Lindsay Davenport
+429,Lindsay Lee Waters
+430,Lisa Pigato
+431,Lisa Raymond
+432,Lisa Zaar
+433,Liudmila Samsonova
+434,Liv Hovde
+435,Lizette Cabrera
+436,Lois Boisson
+437,Lola Radivojevic
+438,Louisa Chirico
+439,Lourdes Dominguez Lino
+440,Luca Udvardy
+441,Lucia Bronzetti
+442,Luciana Perry
+443,Lucie Havlickova
+444,Lucie Hradecka
+445,Lucie Safarova
+446,Lucija Ciric Bagaric
+447,Lucrezia Stefanini
+448,Luksika Kumkhum
+449,Lulu Sun
+450,Maddison Inglis
+451,Madhurima Sawant
+452,Madison Brengle
+453,Madison Keys
+454,Madison Sieg
+455,Magda Linette
+456,Magdalena Frech
+457,Magdalena Maleeva
+458,Magdalena Rybarikova
+459,Mai Hontama
+460,Maja Chwalinska
+461,Malaika Rapolu
+462,Malene Helgo
+463,Mananchaya Sawangkaew
+464,Mandy Minella
+465,Manon Leonard
+466,Manuela Maleeva Fragniere
+467,Mara Guth
+468,Marcela Zacarias
+469,Margarita Gasparyan
+470,Margaux Rouvroy
+471,Maria Camila Torres Murcia
+472,Maria Jose Martinez Sanchez
+473,Maria Jose Sanchez Uribe
+474,Maria Kirilenko
+475,Maria Lourdes Carle
+476,Maria Mateas
+477,Maria Sakkari
+478,Maria Sanchez
+479,Maria Sara Popa
+480,Maria Sharapova
+481,Maria Teresa Torro Flor
+482,Maria Timofeeva
+483,Mariana Duque Marino
+484,Marie Benoit
+485,Marie Bouzkova
+486,Marina Bassols Ribera
+487,Marina Erakovic
+488,Marina Stakusic
+489,Marion Bartoli
+490,Marissa Irvin
+491,Marketa Vondrousova
+492,Marta Kostyuk
+493,Martina Di Giuseppe
+494,Martina Hingis
+495,Martina Navratilova
+496,Martina Okalova
+497,Martina Trevisan
+498,Martyna Kubka
+499,Mary Joe Fernandez
+500,Mary Pierce
+501,Mary Stoiana
+502,Maryna Zanevska
+503,Mathilde Johansson
+504,Matilde Jorge
+505,Matilde Paoletti
+506,Maya Joint
+507,Mayar Sherif
+508,Mayo Hibi
+509,Mccartney Kessler
+510,Meghann Shaughnessy
+511,Mei Yamaguchi
+512,Meiling Wang
+513,Melisa Ercan
+514,Mia Chudejova
+515,Mia Pohankova
+516,Michaella Krajicek
+517,Michelle Larcher De Brito
+518,Mihaela Buzarnescu
+519,Mika Stojsavljevic
+520,Milana Zhabrailova
+521,Mima Jausovec
+522,Mina Hodzic
+523,Mingge Xu
+524,Miriam Bianca Bulgaru
+525,Mirjam Bjorklund
+526,Mirjana Lucic
+527,Mirra Andreeva
+528,Misaki Doi
+529,Momoko Kobori
+530,Mona Barthel
+531,Monica Niculescu
+532,Monica Puig
+533,Monica Seles
+534,Monika Ekstrand
+535,Monika Kilnarova
+536,Moyuka Uchijima
+537,Na Li
+538,Nada Fouad
+539,Nadia Petrova
+540,Nadia Podoroska
+541,Nahia Berecoechea
+542,Nao Hibino
+543,Naomi Broady
+544,Naomi Osaka
+545,Nastasja Schunk
+546,Natalia Vikhlyantseva
+547,Natalia Zvereva
+548,Nathalie Dechy
+549,Nathalie Tauziat
+550,Nefisa Berberovic
+551,Nemha Sarah Kispotta
+552,Nicole Fossa Huergo
+553,Nicole Gibbs
+554,Nicole Vaidisova
+555,Nigina Abduraimova
+556,Nikola Bartunkova
+557,Noma Noha Akugue
+558,Nuria Brancaccio
+559,Nuria Parrizas Diaz
+560,Oceane Dodin
+561,Oksana Kalashnikova
+562,Oksana Selekhmeteva
+563,Oleksandra Oliynykova
+564,Olga Danilovic
+565,Olga Govortsova
+566,Olga Puchkova
+567,Olivia Gadecki
+568,Olivia Lincer
+569,Ons Jabeur
+570,Pam Shriver
+571,Panna Udvardy
+572,Patricia Maria Tig
+573,Patty Schnyder
+574,Paula Badosa
+575,Paula Cembranos
+576,Paula Cristina Goncalves
+577,Paula Ormaechea
+578,Pauline Parmentier
+579,Peangtarn Plipuech
+580,Pemra Ozgen
+581,Petra Cetkovska
+582,Petra Hule
+583,Petra Kvitova
+584,Petra Marcinko
+585,Petra Martic
+586,Petra Sedlackova
+587,Peyton Stearns
+588,Polina Iatcenko
+589,Polina Kudermetova
+590,Polina Monova
+591,Polona Hercog
+592,Priscilla Hon
+593,Qiang Wang
+594,Qinwen Zheng
+595,Quirine Lemoine
+596,Radka Zelnickova
+597,Raluka Serban
+598,Ranah Akua Stoiber
+599,Raphaelle Lacasse
+600,Rasheeda Mcadoo
+601,Rebecca Marino
+602,Rebecca Peterson
+603,Rebecca Sramkova
+604,Rebeka Masarova
+605,Renata Zarazua
+606,Richel Hogenkamp
+607,Risa Ozaki
+608,Roberta Vinci
+609,Robin Anderson
+610,Robin Montgomery
+611,Romina Oprandi
+612,Ruxandra Dragomir Ilie
+613,Sabine Lisicki
+614,Sachia Vickery
+615,Sahaja Yamalapalli
+616,Saisai Zheng
+617,Saki Imamura
+618,Sally Peers
+619,Samantha Murray
+620,Samantha Stosur
+621,Samira De Stefano
+622,Sandrine Testud
+623,Sania Mirza
+624,Sapfo Sakellaridi
+625,Sara Bejlek
+626,Sara Errani
+627,Sara Sorribes Tormo
+628,Sarah Van Emst
+629,Sayaka Ishii
+630,Selena Janicijevic
+631,Selina Dal
+632,Serena Williams
+633,Sesil Karatantcheva
+634,Shahar Peer
+635,Shelby Rogers
+636,Shilin Xu
+637,Shrivalli Rashmikaa Bhamidipaty
+638,Shuai Peng
+639,Shuai Zhang
+640,Silvia Ambrosio
+641,Silvia Farina Elia
+642,Silvia Husarova
+643,Silvia Soler Espinosa
+644,Simona Halep
+645,Simona Waltert
+646,Sinja Kraus
+647,Sloane Stephens
+648,Sofia Arvidsson
+649,Sofia Costoulas
+650,Sofia Kenin
+651,Sofya Lansere
+652,Solana Sierra
+653,Sonay Kartal
+654,Sophia Ksandinov
+655,Sophie Chang
+656,Sorana Cirstea
+657,Stacey Fung
+658,Stefanie Voegele
+659,Steffi Graf
+660,Stella Kovacicova
+661,Stephanie Judith Visscher
+662,Storm Hunter
+663,Su Wei Hsieh
+664,Susan Bandecchi
+665,Suzan Lamens
+666,Svetlana Kuznetsova
+667,Talia Gibson
+668,Tamara Korpatsch
+669,Tamara Zidansek
+670,Tamira Paszek
+671,Tara Wurth
+672,Tatiana Golovin
+673,Tatiana Prozorova
+674,Tatjana Maria
+675,Taylah Preston
+676,Taylor Townsend
+677,Teliana Pereira
+678,Tereza Martincova
+679,Tereza Smitkova
+680,Tereza Valentova
+681,Tess Sugnaux
+682,Thea Frodin
+683,Theadora Rabman
+684,Tian Jialin
+685,Tianmi Mi
+686,Tiantsoa Sarah Rakotomanga Rajaonah
+687,Timea Babos
+688,Timea Bacsinszky
+689,Tiphanie Fiquet
+690,Tracy Austin
+691,Tsvetana Pironkova
+692,Tyra Caterina Grant
+693,Tyra Lithiby
+694,Tzipi Obziler
+695,Ulrikke Eikeri
+696,Urszula Radwanska
+697,Usue Maitane Arconada
+698,Valentina Ivanov
+699,Valentina Ryser
+700,Valentini Grammatikopoulou
+701,Valeria Bhunu
+702,Valerie Glozman
+703,Vania King
+704,Varvara Flink
+705,Varvara Gracheva
+706,Varvara Lepchenko
+707,Venus Williams
+708,Vera Lapko
+709,Vera Zvonareva
+710,Veronika Erjavec
+711,Veronika Kudermetova
+712,Veronika Podrez
+713,Victoria Azarenka
+714,Victoria Jimenez Kasintseva
+715,Victoria Mboko
+716,Viktoria Hruncakova
+717,Viktorija Golubic
+718,Viktoriya Tomova
+719,Virginia Ruano Pascual
+720,Virginie Razzano
+721,Vitalia Diatchenko
+722,Vittoria Paganetti
+723,Wakana Sonobe
+724,Weronika Baszak
+725,Weronika Ewald
+726,Weronika Falkowska
+727,Whitney Osuigwe
+728,Xiaodi You
+729,Xin Yu Wang
+730,Xinran Sun
+731,Xinxin Yao
+732,Xinyu Gao
+733,Xiyu Wang
+734,Ya Yi Yang
+735,Yafan Wang
+736,Yana Morderger
+737,Yanina Wickmayer
+738,Yaroslava Bartashevich
+739,Yaroslava Shvedova
+740,Yasmine Mansouri
+741,Yi Fan Xu
+742,Yidi Yang
+743,Ying Ying Duan
+744,Ylena In Albon
+745,Ysaline Bonaventure
+746,Yue Yuan
+747,Yuki Naito
+748,Yulia Putintseva
+749,Yuliana Lizarazo
+750,Yuliana Monroy
+751,Yuliia Starodubtseva
+752,Yuliya Hatouka
+753,Yuriko Miyazaki
+754,Yuxuan Zhang
+755,Zarina Diyas
+756,Zeynep Sonmez
+757,Zhuoxuan Bai
+758,Zina Garrison
+759,Ziva Falkner
+760,Zoe Hives

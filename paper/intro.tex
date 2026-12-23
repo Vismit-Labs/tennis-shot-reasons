@@ -1,0 +1,20 @@
+\section{Introduction}
+
+Ask a coach why a player went cross-court and you get a reason. Ask a machine-learning model and you get one too, from an attribution method or, of late, in the model's own words. In sport the reason is the useful part. It can be trained; a probability cannot. But a reason is only useful when it is right, and that is seldom tested against cases where the true reason is known.
+
+This paper takes one small event, the direction of a rally shot in tennis, and tests every reason that is given for it. We ask four questions. How well can the direction be forecast? Do models that forecast it equally well give the same reason for the same shot? Do they find the reasons of simulated players, whose reasons we know? And does the direction matter for who wins the point? We put the same questions, where they make sense, to seventeen open-source models, to a large language model and to a coach built on the flight of the ball. The data are volunteers' charts of professional matches. At the end we go from the professionals to one amateur, the author, with rallies filmed on a phone.
+
+The main findings:
+
+\begin{enumerate}
+\item \textbf{Very different models forecast equally well.} On \mTest{} men's shots from 2023 to 2026, a frequency table by stroke and incoming side is right \mTableAcc{} of the time and the best single model \mGruAcc. Three neural networks and four kinds of boosted trees end within \mTopSpread{} nats of each other.
+With \fullTimes{} times as many training shots the best result is \fullBest{} nats.
+The women's charts, run through the same code with nothing chosen again, give nearly the same order of models.
+\item \textbf{Shuffling columns can credit the wrong factor.} An input such as ``this player's cross-court share with this stroke'' belongs to the player and to the stroke. Shuffling such columns makes ``who is playing'' look \rawRange{} times as important, depending on the model, as exchanging the players does. On simulated players whose rules ignore who is playing, shuffling still gives that factor weight, and exchanging whole factors does not. For the main reason of a single shot, both ways come close to the best possible mark on these players.
+\item \textbf{Asked about whole factors, models of different kinds mostly agree.} Two of the seven best models with the same forecast name the same first factor for \agTop{} of shots; chance would give \agChance. Boosted trees agree among themselves more (\agTrees) than with networks (\agTreesNets).
+\item \textbf{A language model's stated reason says little about the shot.} GPT-5.4 forecasts no better than the frequency table and names today's habits first in \gSaidHabits{} of cases. In \gOther{} of \gSwap{} tested shots another factor moved its answer most. It named that factor \gOtherNamedWord.
+\item \textbf{Between the two sides, direction mostly matters little.} Down the line and along the diagonal win nearly the same number of points. The exception is the forehand hit after running around the backhand, where down the line is followed by \vRunLine{} points more in 100. Sending each ball that went to a side to the better of the two would add \vSide{} points in 100. The middle wins fewer, but it is where balls go under pressure. None of these differences is safe from factors that the charts do not hold.
+\item \textbf{None of this carries over to one amateur by itself.} Models of professionals forecast his shots no better than a guess, until they are told his own habits. A coach based on the flight of the ball gives advice that depends on how much his shots scatter and on what a short ball costs.
+\end{enumerate}
+
+That equally good models can give different reasons is known \citep{muller2023rashomon,thackshanaramana2026hypothesis}. We add a demonstration, on one large task, of how much of this depends on the way of asking, with chance, retraining and known reasons as yardsticks.

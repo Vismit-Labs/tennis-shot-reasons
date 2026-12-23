@@ -1,0 +1,13 @@
+"""How much can an unseen factor move the answer? The depth of a return is on record for the server's next shot: a stand-in for how much time and room the hitter had.
+The same estimate with and without it shows what leaving out such a factor does."""
+import json; from value import *
+def main():
+    D = data((2015, 2026)); D = D[(D.k == 3) & (D.depth1.isin([7, 8, 9]))].reset_index(drop=True); print('server\'s first groundstroke with a known depth of return:', len(D), D.match.nunique(), flush=True); mt, y, w = D.match.values, D.y.values.astype(int) - 1, D.won.values.astype(float); no = [f for f in FEATS if f != 'depth1']; out = dict(n=len(D), matches=int(D.match.nunique())); eye = np.eye(3)
+    cross = np.where(D.dir1.values == 1, 0, np.where(D.dir1.values == 3, 2, 1)); line = np.where(D.dir1.values == 1, 2, np.where(D.dir1.values == 3, 0, 1)); side = D.dir1.values != 2; res = {}; keep = {}
+    for nm, fs in (('without depth', no), ('with depth', FEATS)):
+        E, Q, _ = crossfit(D, feats=fs, rounds=200); keep[nm] = E; best = Q.argmax(1); g = dr(D, E, Q, eye[best]) - w; ld = dr(D, E, Q, eye[line]) - dr(D, E, Q, eye[cross]); lm = dr(D, E, Q, eye[line]) - dr(D, E, Q, eye[np.ones(len(D), int)]); res[nm] = (g, ld, lm); out[nm] = dict(best=boot(mt, g), line_diag=boot(mt[side], ld[side]), line_mid=boot(mt[side], lm[side])); print(nm, {k: [round(x * 100, 2) for x in v] for k, v in out[nm].items()}, flush=True)
+    a, b = res['without depth'], res['with depth']; out['moved'] = dict(best=boot(mt, a[0] - b[0]), line_diag=boot(mt[side], (a[1] - b[1])[side]), line_mid=boot(mt[side], (a[2] - b[2])[side])); print('moved by depth', {k: [round(x * 100, 2) for x in v] for k, v in out['moved'].items()})
+    # by how much does knowing the depth change the odds of the direction that was played? The yardstick for hidden factors in run_rules.py
+    i = np.arange(len(D)); p, q = (np.clip(keep[k][i, y], .01, .99) for k in ('without depth', 'with depth')); r = np.exp(np.abs(np.log(q / (1 - q)) - np.log(p / (1 - p)))); out['odds'] = dict(median=float(np.median(r)), p75=float(np.percentile(r, 75)), p90=float(np.percentile(r, 90)), mean_log=float(np.log(r).mean())); print('depth changes the odds of the played direction by a factor of', out['odds'])
+    out['by_depth'] = {str(d): dict(n=int((D.depth1 == d).sum()), won=float(w[D.depth1 == d].mean()), line=float((y[(D.depth1.values == d) & side] == line[(D.depth1.values == d) & side]).mean()), middle=float((y[D.depth1.values == d] == 1).mean())) for d in (7, 8, 9)}; print(out['by_depth']); json.dump(out, open(O + 'a3_depth.json', 'w'), indent=1, default=float)
+if __name__ == '__main__': main()

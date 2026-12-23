@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{fig/}}
+\hypersetup{pdftitle={Cross-Court or Down the Line? Testing the Reasons Models Give for Tennis Shots},pdfauthor={Vidit K. Bhatnagar}}
+\newcommand{\pending}[1]{{\color{orange!75!black}[Still being computed: #1.]}}
+\newcommand{\repo}{https://github.com/Vismit-Labs/tennis-shot-reasons}
+\input{numbers}
+\title{\textbf{Cross-Court or Down the Line?\\ Testing the Reasons Models Give for Tennis Shots}}
+\author{Vidit K. Bhatnagar\\ \small Independent researcher, Noida, India\\ \small \texttt{bhatnagar007vidit@gmail.com}}
+\date{December 2026}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.85}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.86}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\begin{document}
+\maketitle
+\input{abstract}
+\input{intro}
+\input{related}
+\input{methods}
+\input{results}
+\input{discussion}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\appendix
+\input{appendix}
+\end{document}

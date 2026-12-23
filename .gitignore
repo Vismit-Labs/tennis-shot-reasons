@@ -1,0 +1,17 @@
+# the charts are fetched with code/get_data.sh; tables of single shots and fitted models are rebuilt from them
+data/
+out_published/
+out_w_published/
+out*/done/
+out*/fit/
+out*/*.parquet
+out*/*.pkl
+out*/*.npy
+out*/*.npz
+out*/pred/*.npy
+out*/pred/*_shap.npz
+out*/pred/.ready
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.env

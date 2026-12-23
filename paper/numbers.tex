@@ -1,0 +1,860 @@
+\newcommand{\mDecisions}{3{,}534{,}183}
+\newcommand{\mMatches}{7{,}593}
+\newcommand{\mPlayersN}{956}
+\newcommand{\mYearA}{1991}
+\newcommand{\mYearB}{2026}
+\newcommand{\mShareA}{33\%}
+\newcommand{\mShareB}{25\%}
+\newcommand{\mShareC}{42\%}
+\newcommand{\mEarlier}{2{,}095{,}927}
+\newcommand{\mEarlierM}{4{,}487}
+\newcommand{\mVal}{307{,}927}
+\newcommand{\mValM}{647}
+\newcommand{\mTest}{1{,}130{,}329}
+\newcommand{\mTestM}{2{,}459}
+\newcommand{\mTrain}{600{,}016}
+\newcommand{\mTrainM}{1{,}285}
+\newcommand{\mMissAll}{1.5\%}
+\newcommand{\mMissIn}{0.8\%}
+\newcommand{\mMissUnf}{2.0\%}
+\newcommand{\mMissFor}{12.0\%}
+\newcommand{\mSharesLoss}{1.0801}
+\newcommand{\mSharesCi}{1.0786 to 1.0815}
+\newcommand{\mSharesAcc}{42.0\%}
+\newcommand{\mSharesFone}{0.197}
+\newcommand{\mSharesBrier}{0.654}
+\newcommand{\mSharesEce}{0.0115}
+\newcommand{\mSharesOverTable}{-0.0477}
+\newcommand{\mSharesOverTableCi}{-0.0486 to -0.0469}
+\newcommand{\mSharesOverLogit}{-0.0902}
+\newcommand{\mSharesOverLogitCi}{-0.0914 to -0.0889}
+\newcommand{\mTableLoss}{1.0323}
+\newcommand{\mTableCi}{1.0307 to 1.0340}
+\newcommand{\mTableAcc}{46.9\%}
+\newcommand{\mTableFone}{0.398}
+\newcommand{\mTableBrier}{0.624}
+\newcommand{\mTableEce}{0.0109}
+\newcommand{\mTableOverLogit}{-0.0425}
+\newcommand{\mTableOverLogitCi}{-0.0433 to -0.0416}
+\newcommand{\mMarkovLoss}{1.0069}
+\newcommand{\mMarkovCi}{1.0052 to 1.0087}
+\newcommand{\mMarkovAcc}{49.1\%}
+\newcommand{\mMarkovFone}{0.431}
+\newcommand{\mMarkovBrier}{0.609}
+\newcommand{\mMarkovEce}{0.0106}
+\newcommand{\mMarkovOverTable}{0.0254}
+\newcommand{\mMarkovOverTableCi}{0.0248 to 0.0260}
+\newcommand{\mMarkovOverLogit}{-0.0171}
+\newcommand{\mMarkovOverLogitCi}{-0.0178 to -0.0163}
+\newcommand{\mBayesLoss}{1.7279}
+\newcommand{\mBayesCi}{1.7208 to 1.7349}
+\newcommand{\mBayesAcc}{46.7\%}
+\newcommand{\mBayesFone}{0.456}
+\newcommand{\mBayesBrier}{0.808}
+\newcommand{\mBayesEce}{0.2233}
+\newcommand{\mBayesOverTable}{-0.6955}
+\newcommand{\mBayesOverTableCi}{-0.7020 to -0.6890}
+\newcommand{\mBayesOverLogit}{-0.7380}
+\newcommand{\mBayesOverLogitCi}{-0.7443 to -0.7317}
+\newcommand{\mLogitLoss}{0.9899}
+\newcommand{\mLogitCi}{0.9882 to 0.9915}
+\newcommand{\mLogitAcc}{50.4\%}
+\newcommand{\mLogitFone}{0.464}
+\newcommand{\mLogitBrier}{0.598}
+\newcommand{\mLogitEce}{0.0069}
+\newcommand{\mLogitOverTable}{0.0425}
+\newcommand{\mLogitOverTableCi}{0.0416 to 0.0433}
+\newcommand{\mKnnLoss}{1.0005}
+\newcommand{\mKnnCi}{0.9980 to 1.0028}
+\newcommand{\mKnnAcc}{49.6\%}
+\newcommand{\mKnnFone}{0.444}
+\newcommand{\mKnnBrier}{0.604}
+\newcommand{\mKnnEce}{0.0042}
+\newcommand{\mKnnOverTable}{0.0319}
+\newcommand{\mKnnOverTableCi}{0.0308 to 0.0332}
+\newcommand{\mKnnOverLogit}{-0.0103}
+\newcommand{\mKnnOverLogitCi}{-0.0113 to -0.0093}
+\newcommand{\mTreeLoss}{0.9994}
+\newcommand{\mTreeCi}{0.9977 to 1.0012}
+\newcommand{\mTreeAcc}{49.8\%}
+\newcommand{\mTreeFone}{0.458}
+\newcommand{\mTreeBrier}{0.603}
+\newcommand{\mTreeEce}{0.0117}
+\newcommand{\mTreeOverTable}{0.0329}
+\newcommand{\mTreeOverTableCi}{0.0320 to 0.0338}
+\newcommand{\mTreeOverLogit}{-0.0095}
+\newcommand{\mTreeOverLogitCi}{-0.0101 to -0.0091}
+\newcommand{\mForestLoss}{0.9860}
+\newcommand{\mForestCi}{0.9843 to 0.9877}
+\newcommand{\mForestAcc}{50.9\%}
+\newcommand{\mForestFone}{0.459}
+\newcommand{\mForestBrier}{0.595}
+\newcommand{\mForestEce}{0.0082}
+\newcommand{\mForestOverTable}{0.0463}
+\newcommand{\mForestOverTableCi}{0.0455 to 0.0471}
+\newcommand{\mForestOverLogit}{0.0039}
+\newcommand{\mForestOverLogitCi}{0.0035 to 0.0042}
+\newcommand{\mExtraLoss}{0.9810}
+\newcommand{\mExtraCi}{0.9793 to 0.9827}
+\newcommand{\mExtraAcc}{51.2\%}
+\newcommand{\mExtraFone}{0.461}
+\newcommand{\mExtraBrier}{0.592}
+\newcommand{\mExtraEce}{0.0078}
+\newcommand{\mExtraOverTable}{0.0513}
+\newcommand{\mExtraOverTableCi}{0.0505 to 0.0521}
+\newcommand{\mExtraOverLogit}{0.0088}
+\newcommand{\mExtraOverLogitCi}{0.0084 to 0.0092}
+\newcommand{\mHistLoss}{0.9778}
+\newcommand{\mHistCi}{0.9761 to 0.9794}
+\newcommand{\mHistAcc}{51.4\%}
+\newcommand{\mHistFone}{0.477}
+\newcommand{\mHistBrier}{0.590}
+\newcommand{\mHistEce}{0.0062}
+\newcommand{\mHistOverTable}{0.0546}
+\newcommand{\mHistOverTableCi}{0.0536 to 0.0555}
+\newcommand{\mHistOverLogit}{0.0121}
+\newcommand{\mHistOverLogitCi}{0.0118 to 0.0124}
+\newcommand{\mXgbLoss}{0.9781}
+\newcommand{\mXgbCi}{0.9764 to 0.9798}
+\newcommand{\mXgbAcc}{51.4\%}
+\newcommand{\mXgbFone}{0.475}
+\newcommand{\mXgbBrier}{0.590}
+\newcommand{\mXgbEce}{0.0068}
+\newcommand{\mXgbOverTable}{0.0542}
+\newcommand{\mXgbOverTableCi}{0.0533 to 0.0552}
+\newcommand{\mXgbOverLogit}{0.0118}
+\newcommand{\mXgbOverLogitCi}{0.0115 to 0.0121}
+\newcommand{\mLgbLoss}{0.9767}
+\newcommand{\mLgbCi}{0.9750 to 0.9784}
+\newcommand{\mLgbAcc}{51.5\%}
+\newcommand{\mLgbFone}{0.477}
+\newcommand{\mLgbBrier}{0.589}
+\newcommand{\mLgbEce}{0.0064}
+\newcommand{\mLgbOverTable}{0.0556}
+\newcommand{\mLgbOverTableCi}{0.0547 to 0.0566}
+\newcommand{\mLgbOverLogit}{0.0132}
+\newcommand{\mLgbOverLogitCi}{0.0128 to 0.0135}
+\newcommand{\mCatLoss}{0.9777}
+\newcommand{\mCatCi}{0.9760 to 0.9794}
+\newcommand{\mCatAcc}{51.5\%}
+\newcommand{\mCatFone}{0.474}
+\newcommand{\mCatBrier}{0.590}
+\newcommand{\mCatEce}{0.0051}
+\newcommand{\mCatOverTable}{0.0547}
+\newcommand{\mCatOverTableCi}{0.0537 to 0.0556}
+\newcommand{\mCatOverLogit}{0.0122}
+\newcommand{\mCatOverLogitCi}{0.0119 to 0.0125}
+\newcommand{\mEbmLoss}{0.9879}
+\newcommand{\mEbmCi}{0.9862 to 0.9896}
+\newcommand{\mEbmAcc}{50.6\%}
+\newcommand{\mEbmFone}{0.469}
+\newcommand{\mEbmBrier}{0.597}
+\newcommand{\mEbmEce}{0.0103}
+\newcommand{\mEbmOverTable}{0.0445}
+\newcommand{\mEbmOverTableCi}{0.0435 to 0.0454}
+\newcommand{\mEbmOverLogit}{0.0020}
+\newcommand{\mEbmOverLogitCi}{0.0017 to 0.0023}
+\newcommand{\mMlpLoss}{0.9750}
+\newcommand{\mMlpCi}{0.9732 to 0.9767}
+\newcommand{\mMlpAcc}{51.6\%}
+\newcommand{\mMlpFone}{0.476}
+\newcommand{\mMlpBrier}{0.588}
+\newcommand{\mMlpEce}{0.0039}
+\newcommand{\mMlpOverTable}{0.0574}
+\newcommand{\mMlpOverTableCi}{0.0564 to 0.0584}
+\newcommand{\mMlpOverLogit}{0.0149}
+\newcommand{\mMlpOverLogitCi}{0.0145 to 0.0153}
+\newcommand{\mGruLoss}{0.9748}
+\newcommand{\mGruCi}{0.9731 to 0.9765}
+\newcommand{\mGruAcc}{51.7\%}
+\newcommand{\mGruFone}{0.477}
+\newcommand{\mGruBrier}{0.588}
+\newcommand{\mGruEce}{0.0046}
+\newcommand{\mGruOverTable}{0.0576}
+\newcommand{\mGruOverTableCi}{0.0565 to 0.0585}
+\newcommand{\mGruOverLogit}{0.0151}
+\newcommand{\mGruOverLogitCi}{0.0147 to 0.0155}
+\newcommand{\mTrfLoss}{0.9750}
+\newcommand{\mTrfCi}{0.9732 to 0.9767}
+\newcommand{\mTrfAcc}{51.6\%}
+\newcommand{\mTrfFone}{0.477}
+\newcommand{\mTrfBrier}{0.588}
+\newcommand{\mTrfEce}{0.0047}
+\newcommand{\mTrfOverTable}{0.0574}
+\newcommand{\mTrfOverTableCi}{0.0564 to 0.0583}
+\newcommand{\mTrfOverLogit}{0.0149}
+\newcommand{\mTrfOverLogitCi}{0.0145 to 0.0153}
+\newcommand{\mMixLoss}{0.9736}
+\newcommand{\mMixCi}{0.9719 to 0.9753}
+\newcommand{\mMixAcc}{51.8\%}
+\newcommand{\mMixFone}{0.478}
+\newcommand{\mMixBrier}{0.587}
+\newcommand{\mMixEce}{0.0051}
+\newcommand{\mMixOverTable}{0.0588}
+\newcommand{\mMixOverTableCi}{0.0578 to 0.0597}
+\newcommand{\mMixOverLogit}{0.0163}
+\newcommand{\mMixOverLogitCi}{0.0159 to 0.0166}
+\newcommand{\mTopSpread}{0.0033}
+\newcommand{\mBestName}{gated recurrent network}
+\newcommand{\wDecisions}{1{,}708{,}143}
+\newcommand{\wMatches}{4{,}314}
+\newcommand{\wPlayersN}{749}
+\newcommand{\wYearA}{1991}
+\newcommand{\wYearB}{2026}
+\newcommand{\wShareA}{33\%}
+\newcommand{\wShareB}{30\%}
+\newcommand{\wShareC}{37\%}
+\newcommand{\wEarlier}{886{,}672}
+\newcommand{\wEarlierM}{2{,}145}
+\newcommand{\wVal}{146{,}171}
+\newcommand{\wValM}{360}
+\newcommand{\wTest}{675{,}300}
+\newcommand{\wTestM}{1{,}809}
+\newcommand{\wTrain}{600{,}606}
+\newcommand{\wTrainM}{1{,}463}
+\newcommand{\wMissAll}{1.5\%}
+\newcommand{\wMissIn}{0.7\%}
+\newcommand{\wMissUnf}{1.5\%}
+\newcommand{\wMissFor}{12.1\%}
+\newcommand{\wSharesLoss}{1.0966}
+\newcommand{\wSharesCi}{1.0960 to 1.0972}
+\newcommand{\wSharesAcc}{36.3\%}
+\newcommand{\wSharesFone}{0.177}
+\newcommand{\wSharesBrier}{0.665}
+\newcommand{\wSharesEce}{0.0076}
+\newcommand{\wSharesOverTable}{-0.0398}
+\newcommand{\wSharesOverTableCi}{-0.0409 to -0.0387}
+\newcommand{\wSharesOverLogit}{-0.0785}
+\newcommand{\wSharesOverLogitCi}{-0.0800 to -0.0771}
+\newcommand{\wTableLoss}{1.0569}
+\newcommand{\wTableCi}{1.0555 to 1.0581}
+\newcommand{\wTableAcc}{44.0\%}
+\newcommand{\wTableFone}{0.388}
+\newcommand{\wTableBrier}{0.639}
+\newcommand{\wTableEce}{0.0085}
+\newcommand{\wTableOverLogit}{-0.0387}
+\newcommand{\wTableOverLogitCi}{-0.0397 to -0.0378}
+\newcommand{\wMarkovLoss}{1.0353}
+\newcommand{\wMarkovCi}{1.0339 to 1.0367}
+\newcommand{\wMarkovAcc}{46.0\%}
+\newcommand{\wMarkovFone}{0.446}
+\newcommand{\wMarkovBrier}{0.627}
+\newcommand{\wMarkovEce}{0.0100}
+\newcommand{\wMarkovOverTable}{0.0215}
+\newcommand{\wMarkovOverTableCi}{0.0208 to 0.0222}
+\newcommand{\wMarkovOverLogit}{-0.0172}
+\newcommand{\wMarkovOverLogitCi}{-0.0180 to -0.0165}
+\newcommand{\wBayesLoss}{1.7888}
+\newcommand{\wBayesCi}{1.7821 to 1.7951}
+\newcommand{\wBayesAcc}{45.4\%}
+\newcommand{\wBayesFone}{0.443}
+\newcommand{\wBayesBrier}{0.843}
+\newcommand{\wBayesEce}{0.2378}
+\newcommand{\wBayesOverTable}{-0.7319}
+\newcommand{\wBayesOverTableCi}{-0.7378 to -0.7256}
+\newcommand{\wBayesOverLogit}{-0.7706}
+\newcommand{\wBayesOverLogitCi}{-0.7766 to -0.7645}
+\newcommand{\wLogitLoss}{1.0181}
+\newcommand{\wLogitCi}{1.0165 to 1.0197}
+\newcommand{\wLogitAcc}{47.7\%}
+\newcommand{\wLogitFone}{0.472}
+\newcommand{\wLogitBrier}{0.616}
+\newcommand{\wLogitEce}{0.0056}
+\newcommand{\wLogitOverTable}{0.0387}
+\newcommand{\wLogitOverTableCi}{0.0378 to 0.0397}
+\newcommand{\wKnnLoss}{1.0279}
+\newcommand{\wKnnCi}{1.0258 to 1.0299}
+\newcommand{\wKnnAcc}{46.9\%}
+\newcommand{\wKnnFone}{0.458}
+\newcommand{\wKnnBrier}{0.621}
+\newcommand{\wKnnEce}{0.0057}
+\newcommand{\wKnnOverTable}{0.0284}
+\newcommand{\wKnnOverTableCi}{0.0272 to 0.0295}
+\newcommand{\wKnnOverLogit}{-0.0107}
+\newcommand{\wKnnOverLogitCi}{-0.0116 to -0.0098}
+\newcommand{\wTreeLoss}{1.0282}
+\newcommand{\wTreeCi}{1.0266 to 1.0297}
+\newcommand{\wTreeAcc}{47.0\%}
+\newcommand{\wTreeFone}{0.466}
+\newcommand{\wTreeBrier}{0.622}
+\newcommand{\wTreeEce}{0.0104}
+\newcommand{\wTreeOverTable}{0.0287}
+\newcommand{\wTreeOverTableCi}{0.0277 to 0.0296}
+\newcommand{\wTreeOverLogit}{-0.0101}
+\newcommand{\wTreeOverLogitCi}{-0.0106 to -0.0096}
+\newcommand{\wForestLoss}{1.0170}
+\newcommand{\wForestCi}{1.0156 to 1.0185}
+\newcommand{\wForestAcc}{48.0\%}
+\newcommand{\wForestFone}{0.474}
+\newcommand{\wForestBrier}{0.615}
+\newcommand{\wForestEce}{0.0086}
+\newcommand{\wForestOverTable}{0.0398}
+\newcommand{\wForestOverTableCi}{0.0390 to 0.0407}
+\newcommand{\wForestOverLogit}{0.0011}
+\newcommand{\wForestOverLogitCi}{0.0007 to 0.0014}
+\newcommand{\wExtraLoss}{1.0130}
+\newcommand{\wExtraCi}{1.0115 to 1.0145}
+\newcommand{\wExtraAcc}{48.3\%}
+\newcommand{\wExtraFone}{0.476}
+\newcommand{\wExtraBrier}{0.612}
+\newcommand{\wExtraEce}{0.0084}
+\newcommand{\wExtraOverTable}{0.0439}
+\newcommand{\wExtraOverTableCi}{0.0430 to 0.0447}
+\newcommand{\wExtraOverLogit}{0.0051}
+\newcommand{\wExtraOverLogitCi}{0.0047 to 0.0055}
+\newcommand{\wHistLoss}{1.0104}
+\newcommand{\wHistCi}{1.0088 to 1.0119}
+\newcommand{\wHistAcc}{48.5\%}
+\newcommand{\wHistFone}{0.481}
+\newcommand{\wHistBrier}{0.611}
+\newcommand{\wHistEce}{0.0104}
+\newcommand{\wHistOverTable}{0.0465}
+\newcommand{\wHistOverTableCi}{0.0455 to 0.0475}
+\newcommand{\wHistOverLogit}{0.0077}
+\newcommand{\wHistOverLogitCi}{0.0073 to 0.0081}
+\newcommand{\wXgbLoss}{1.0102}
+\newcommand{\wXgbCi}{1.0086 to 1.0117}
+\newcommand{\wXgbAcc}{48.5\%}
+\newcommand{\wXgbFone}{0.481}
+\newcommand{\wXgbBrier}{0.611}
+\newcommand{\wXgbEce}{0.0114}
+\newcommand{\wXgbOverTable}{0.0467}
+\newcommand{\wXgbOverTableCi}{0.0457 to 0.0477}
+\newcommand{\wXgbOverLogit}{0.0080}
+\newcommand{\wXgbOverLogitCi}{0.0076 to 0.0083}
+\newcommand{\wLgbLoss}{1.0097}
+\newcommand{\wLgbCi}{1.0081 to 1.0112}
+\newcommand{\wLgbAcc}{48.5\%}
+\newcommand{\wLgbFone}{0.482}
+\newcommand{\wLgbBrier}{0.610}
+\newcommand{\wLgbEce}{0.0112}
+\newcommand{\wLgbOverTable}{0.0471}
+\newcommand{\wLgbOverTableCi}{0.0461 to 0.0481}
+\newcommand{\wLgbOverLogit}{0.0084}
+\newcommand{\wLgbOverLogitCi}{0.0080 to 0.0087}
+\newcommand{\wCatLoss}{1.0095}
+\newcommand{\wCatCi}{1.0080 to 1.0111}
+\newcommand{\wCatAcc}{48.5\%}
+\newcommand{\wCatFone}{0.482}
+\newcommand{\wCatBrier}{0.610}
+\newcommand{\wCatEce}{0.0101}
+\newcommand{\wCatOverTable}{0.0473}
+\newcommand{\wCatOverTableCi}{0.0463 to 0.0483}
+\newcommand{\wCatOverLogit}{0.0086}
+\newcommand{\wCatOverLogitCi}{0.0082 to 0.0089}
+\newcommand{\wEbmLoss}{1.0179}
+\newcommand{\wEbmCi}{1.0163 to 1.0194}
+\newcommand{\wEbmAcc}{47.8\%}
+\newcommand{\wEbmFone}{0.475}
+\newcommand{\wEbmBrier}{0.616}
+\newcommand{\wEbmEce}{0.0123}
+\newcommand{\wEbmOverTable}{0.0390}
+\newcommand{\wEbmOverTableCi}{0.0380 to 0.0399}
+\newcommand{\wEbmOverLogit}{0.0002}
+\newcommand{\wEbmOverLogitCi}{-0.0001 to 0.0005}
+\newcommand{\wMlpLoss}{1.0083}
+\newcommand{\wMlpCi}{1.0066 to 1.0100}
+\newcommand{\wMlpAcc}{48.6\%}
+\newcommand{\wMlpFone}{0.480}
+\newcommand{\wMlpBrier}{0.610}
+\newcommand{\wMlpEce}{0.0063}
+\newcommand{\wMlpOverTable}{0.0485}
+\newcommand{\wMlpOverTableCi}{0.0474 to 0.0496}
+\newcommand{\wMlpOverLogit}{0.0098}
+\newcommand{\wMlpOverLogitCi}{0.0093 to 0.0102}
+\newcommand{\wGruLoss}{1.0085}
+\newcommand{\wGruCi}{1.0068 to 1.0101}
+\newcommand{\wGruAcc}{48.6\%}
+\newcommand{\wGruFone}{0.481}
+\newcommand{\wGruBrier}{0.610}
+\newcommand{\wGruEce}{0.0068}
+\newcommand{\wGruOverTable}{0.0484}
+\newcommand{\wGruOverTableCi}{0.0473 to 0.0494}
+\newcommand{\wGruOverLogit}{0.0096}
+\newcommand{\wGruOverLogitCi}{0.0091 to 0.0101}
+\newcommand{\wTrfLoss}{1.0085}
+\newcommand{\wTrfCi}{1.0068 to 1.0101}
+\newcommand{\wTrfAcc}{48.6\%}
+\newcommand{\wTrfFone}{0.480}
+\newcommand{\wTrfBrier}{0.610}
+\newcommand{\wTrfEce}{0.0067}
+\newcommand{\wTrfOverTable}{0.0484}
+\newcommand{\wTrfOverTableCi}{0.0474 to 0.0495}
+\newcommand{\wTrfOverLogit}{0.0096}
+\newcommand{\wTrfOverLogitCi}{0.0092 to 0.0101}
+\newcommand{\wMixLoss}{1.0069}
+\newcommand{\wMixCi}{1.0053 to 1.0084}
+\newcommand{\wMixAcc}{48.7\%}
+\newcommand{\wMixFone}{0.482}
+\newcommand{\wMixBrier}{0.609}
+\newcommand{\wMixEce}{0.0071}
+\newcommand{\wMixOverTable}{0.0500}
+\newcommand{\wMixOverTableCi}{0.0490 to 0.0510}
+\newcommand{\wMixOverLogit}{0.0113}
+\newcommand{\wMixOverLogitCi}{0.0109 to 0.0116}
+\newcommand{\wTopSpread}{0.0021}
+\newcommand{\wBestName}{multilayer perceptron}
+\newcommand{\rankTours}{0.99}
+\newcommand{\floorLoss}{0.9718}
+\newcommand{\lateShare}{59\%}
+\newcommand{\mixMembers}{GRU, MLP, transformer, LightGBM and CatBoost}
+\newcommand{\seedSd}{0.0003}
+\newcommand{\seedN}{three}
+\newcommand{\strTableNever}{1.042}
+\newcommand{\strGruNever}{0.986}
+\newcommand{\strLogitNever}{1.002}
+\newcommand{\strLgbNever}{0.988}
+\newcommand{\strTableMany}{1.031}
+\newcommand{\strGruMany}{0.970}
+\newcommand{\strLogitMany}{0.985}
+\newcommand{\strLgbMany}{0.972}
+\newcommand{\strN}{226{,}809}
+\newcommand{\strPlayers}{225}
+\newcommand{\memZero}{1.009}
+\newcommand{\memOne}{0.984}
+\newcommand{\memTwo}{0.977}
+\newcommand{\memFour}{0.977}
+\newcommand{\strokeTable}{67.3\%}
+\newcommand{\strokeLgb}{71.6\%}
+\newcommand{\curvePanelB}{b}
+\newcommand{\curvePanelC}{c}
+\newcommand{\curveDone}{yes}
+\newcommand{\fullShots}{2{,}095{,}927}
+\newcommand{\fullTimes}{3.5}
+\newcommand{\fullLogit}{0.0015}
+\newcommand{\fullLgb}{0.0026}
+\newcommand{\fullMlp}{0.0030}
+\newcommand{\fullGru}{0.0030}
+\newcommand{\fullBest}{0.972}
+\newcommand{\transMwLgb}{1.0195}
+\newcommand{\transWmLgb}{0.9893}
+\newcommand{\transMwGap}{0.0097}
+\newcommand{\transWmGap}{0.0126}
+\newcommand{\tuneLgb}{0.0004}
+\newcommand{\tuneMlp}{-0.0003}
+\newcommand{\tuneNote}{by 0.0004 and -0.0003 nats on the test years}
+\newcommand{\auditMove}{0.0016}
+\newcommand{\auditMoveBut}{, except for naive Bayes (0.009) and explainable boosting (next item)}
+\newcommand{\rawPlayers}{0.083}
+\newcommand{\facPlayers}{0.013}
+\newcommand{\rawSide}{0.0004}
+\newcommand{\facSide}{0.048}
+\newcommand{\facStroke}{0.087}
+\newcommand{\facBall}{0.042}
+\newcommand{\facOwn}{0.021}
+\newcommand{\facHabits}{0.014}
+\newcommand{\rawTimes}{six}
+\newcommand{\restSum}{0.001}
+\newcommand{\nGlob}{60{,}000}
+\newcommand{\alikePlayers}{0.012}
+\newcommand{\alikeRank}{0.99}
+\newcommand{\reasonsRank}{0.96}
+\newcommand{\reasonsModels}{13}
+\newcommand{\rawRange}{five to eight}
+\newcommand{\reasonsRankW}{0.94}
+\newcommand{\reasonsModelsW}{10}
+\newcommand{\ablSide}{0.0050}
+\newcommand{\ablBall}{0.0174}
+\newcommand{\ablStroke}{0.0098}
+\newcommand{\ablOwn}{0.0064}
+\newcommand{\ablHabits}{0.0083}
+\newcommand{\ablPlayers}{0.0017}
+\newcommand{\ablServe}{0.0039}
+\newcommand{\ablPlayersCi}{0.0012 to 0.0021}
+\newcommand{\ablApart}{0.0005}
+\newcommand{\ablRest}{0.0003}
+\newcommand{\ablRank}{0.92}
+\newcommand{\nLocal}{2{,}000}
+\newcommand{\agTop}{90\%}
+\newcommand{\agTopCi}{88\% to 91\%}
+\newcommand{\agChance}{35\%}
+\newcommand{\agTrees}{94\%}
+\newcommand{\agNets}{91\%}
+\newcommand{\agTreesNets}{87\%}
+\newcommand{\agAll}{85\%}
+\newcommand{\agLow}{72\%}
+\newcommand{\agPairLow}{728}
+\newcommand{\agPairHigh}{1{,}436}
+\newcommand{\agAgain}{94\%}
+\newcommand{\agTwice}{82\%}
+\newcommand{\agBoth}{89\%}
+\newcommand{\agClear}{99.99\%}
+\newcommand{\agClearShare}{34\%}
+\newcommand{\sideFirst}{40\% to 50\%}
+\newcommand{\strokeFirst}{26\% to 37\%}
+\newcommand{\nCols}{51}
+\newcommand{\agCol}{80\%}
+\newcommand{\agColChance}{21\%}
+\newcommand{\agSum}{92\%}
+\newcommand{\agSumChance}{53\%}
+\newcommand{\agFacSame}{92\%}
+\newcommand{\agColAll}{68\%}
+\newcommand{\sumPlayers}{70\%}
+\newcommand{\facPlayersFirst}{3\%}
+\newcommand{\sumRight}{17\%}
+\newcommand{\agColAgain}{88\%}
+\newcommand{\agColTwice}{78\%}
+\newcommand{\agTopW}{91\%}
+\newcommand{\agChanceW}{34\%}
+\newcommand{\sideFirstW}{26\% to 35\%}
+\newcommand{\strokeFirstW}{39\% to 53\%}
+\newcommand{\tShots}{600}
+\newcommand{\trGeoN}{ten}
+\newcommand{\trGeoFac}{96\%}
+\newcommand{\trGeoFacLow}{93\%}
+\newcommand{\trGeoFacHigh}{97\%}
+\newcommand{\trGeoFacSame}{96\%}
+\newcommand{\trGeoFacSameLow}{93\%}
+\newcommand{\trGeoFacSameHigh}{97\%}
+\newcommand{\trGeoCol}{95\%}
+\newcommand{\trGeoColLow}{90\%}
+\newcommand{\trGeoColHigh}{97\%}
+\newcommand{\trGeoUnread}{6\%}
+\newcommand{\trGeoUnreadLow}{4\%}
+\newcommand{\trGeoUnreadHigh}{8\%}
+\newcommand{\trGeoColUnread}{12\%}
+\newcommand{\trGeoColUnreadLow}{6\%}
+\newcommand{\trGeoColUnreadHigh}{19\%}
+\newcommand{\trGeoPl}{1\%}
+\newcommand{\trGeoPlLow}{1\%}
+\newcommand{\trGeoPlHigh}{2\%}
+\newcommand{\trGeoColPl}{7\%}
+\newcommand{\trGeoColPlLow}{2\%}
+\newcommand{\trGeoColPlHigh}{13\%}
+\newcommand{\trGeoCopy}{98\%}
+\newcommand{\trGeoColCopy}{97\%}
+\newcommand{\trGeoChance}{53\%}
+\newcommand{\trGeoColChance}{53\%}
+\newcommand{\trGeoRawPl}{0.005}
+\newcommand{\trGeoRawPlHigh}{0.014}
+\newcommand{\trGeoRisePl}{0.0001}
+\newcommand{\trGeoRisePlHigh}{0.0004}
+\newcommand{\trGeoExcess}{0.004}
+\newcommand{\trGeoBayes}{33\%}
+\newcommand{\trBodyN}{ten}
+\newcommand{\trBodyFac}{85\%}
+\newcommand{\trBodyFacLow}{80\%}
+\newcommand{\trBodyFacHigh}{88\%}
+\newcommand{\trBodyFacSame}{85\%}
+\newcommand{\trBodyFacSameLow}{80\%}
+\newcommand{\trBodyFacSameHigh}{88\%}
+\newcommand{\trBodyCol}{85\%}
+\newcommand{\trBodyColLow}{76\%}
+\newcommand{\trBodyColHigh}{89\%}
+\newcommand{\trBodyUnread}{8\%}
+\newcommand{\trBodyUnreadLow}{4\%}
+\newcommand{\trBodyUnreadHigh}{10\%}
+\newcommand{\trBodyColUnread}{9\%}
+\newcommand{\trBodyColUnreadLow}{3\%}
+\newcommand{\trBodyColUnreadHigh}{14\%}
+\newcommand{\trBodyPl}{1\%}
+\newcommand{\trBodyPlLow}{1\%}
+\newcommand{\trBodyPlHigh}{2\%}
+\newcommand{\trBodyColPl}{3\%}
+\newcommand{\trBodyColPlLow}{1\%}
+\newcommand{\trBodyColPlHigh}{7\%}
+\newcommand{\trBodyCopy}{87\%}
+\newcommand{\trBodyColCopy}{87\%}
+\newcommand{\trBodyChance}{30\%}
+\newcommand{\trBodyColChance}{30\%}
+\newcommand{\trBodyRawPl}{0.001}
+\newcommand{\trBodyRawPlHigh}{0.004}
+\newcommand{\trBodyRisePl}{0.0000}
+\newcommand{\trBodyRisePlHigh}{0.0004}
+\newcommand{\trBodyExcess}{0.017}
+\newcommand{\trBodyBayes}{50\%}
+\newcommand{\trPatN}{ten}
+\newcommand{\trPatFac}{80\%}
+\newcommand{\trPatFacLow}{74\%}
+\newcommand{\trPatFacHigh}{83\%}
+\newcommand{\trPatFacSame}{80\%}
+\newcommand{\trPatFacSameLow}{74\%}
+\newcommand{\trPatFacSameHigh}{82\%}
+\newcommand{\trPatCol}{89\%}
+\newcommand{\trPatColLow}{87\%}
+\newcommand{\trPatColHigh}{91\%}
+\newcommand{\trPatUnread}{4\%}
+\newcommand{\trPatUnreadLow}{3\%}
+\newcommand{\trPatUnreadHigh}{6\%}
+\newcommand{\trPatColUnread}{9\%}
+\newcommand{\trPatColUnreadLow}{5\%}
+\newcommand{\trPatColUnreadHigh}{16\%}
+\newcommand{\trPatPl}{1\%}
+\newcommand{\trPatPlLow}{0\%}
+\newcommand{\trPatPlHigh}{2\%}
+\newcommand{\trPatColPl}{6\%}
+\newcommand{\trPatColPlLow}{2\%}
+\newcommand{\trPatColPlHigh}{13\%}
+\newcommand{\trPatCopy}{84\%}
+\newcommand{\trPatColCopy}{90\%}
+\newcommand{\trPatChance}{39\%}
+\newcommand{\trPatColChance}{76\%}
+\newcommand{\trPatRawPl}{0.007}
+\newcommand{\trPatRawPlHigh}{0.023}
+\newcommand{\trPatRisePl}{0.0002}
+\newcommand{\trPatRisePlHigh}{0.0007}
+\newcommand{\trPatExcess}{0.024}
+\newcommand{\trPatBayes}{60\%}
+\newcommand{\trAllN}{ten}
+\newcommand{\trAllFac}{87\%}
+\newcommand{\trAllFacLow}{74\%}
+\newcommand{\trAllFacHigh}{97\%}
+\newcommand{\trAllFacSame}{87\%}
+\newcommand{\trAllFacSameLow}{74\%}
+\newcommand{\trAllFacSameHigh}{97\%}
+\newcommand{\trAllCol}{90\%}
+\newcommand{\trAllColLow}{76\%}
+\newcommand{\trAllColHigh}{97\%}
+\newcommand{\trAllUnread}{6\%}
+\newcommand{\trAllUnreadLow}{3\%}
+\newcommand{\trAllUnreadHigh}{10\%}
+\newcommand{\trAllColUnread}{10\%}
+\newcommand{\trAllColUnreadLow}{3\%}
+\newcommand{\trAllColUnreadHigh}{19\%}
+\newcommand{\trAllPl}{1\%}
+\newcommand{\trAllPlLow}{0\%}
+\newcommand{\trAllPlHigh}{2\%}
+\newcommand{\trAllColPl}{5\%}
+\newcommand{\trAllColPlLow}{1\%}
+\newcommand{\trAllColPlHigh}{13\%}
+\newcommand{\trAllCopy}{90\%}
+\newcommand{\trAllColCopy}{91\%}
+\newcommand{\trAllChance}{41\%}
+\newcommand{\trAllColChance}{53\%}
+\newcommand{\trAllRawPl}{0.004}
+\newcommand{\trAllRawPlHigh}{0.023}
+\newcommand{\trAllRisePl}{0.0001}
+\newcommand{\trAllRisePlHigh}{0.0007}
+\newcommand{\trAllExcess}{0.024}
+\newcommand{\trAllBayes}{48\%}
+\newcommand{\vDrives}{1{,}498{,}222}
+\newcommand{\vDrivesM}{4{,}237}
+\newcommand{\vAuc}{0.58}
+\newcommand{\vFhLine}{$-$1.0}
+\newcommand{\vFhLineCi}{$-$1.4 to $-$0.6}
+\newcommand{\vFhLineAbs}{1.0}
+\newcommand{\vFhLineAbsCi}{0.6 to 1.4}
+\newcommand{\vBhLine}{$-$0.4}
+\newcommand{\vBhLineCi}{$-$0.8 to +0.0}
+\newcommand{\vBhLineAbs}{0.4}
+\newcommand{\vBhLineAbsCi}{0.0 to 0.8}
+\newcommand{\vRunLine}{3.7}
+\newcommand{\vRunLineCi}{3.0 to 4.4}
+\newcommand{\vRunShare}{37\%}
+\newcommand{\vMidLow}{4}
+\newcommand{\vMidHigh}{12}
+\newcommand{\vCornerShare}{53\%}
+\newcommand{\vBest}{1.6}
+\newcommand{\missFhLow}{$-$2.3}
+\newcommand{\missFhHigh}{$-$0.2}
+\newcommand{\missBhLow}{$-$1.5}
+\newcommand{\missBhHigh}{$-$0.1}
+\newcommand{\missRunLow}{+3.2}
+\newcommand{\missRunHigh}{+4.0}
+\newcommand{\vMidGain}{1.3}
+\newcommand{\vSide}{0.3}
+\newcommand{\vSideCi}{0.2 to 0.4}
+\newcommand{\vRuleDiag}{$-$0.05}
+\newcommand{\vRuleLine}{$-$0.04}
+\newcommand{\vRuleOther}{+0.17}
+\newcommand{\hidFh}{1.02}
+\newcommand{\hidBh}{1.01}
+\newcommand{\hidRun}{1.07}
+\newcommand{\hidMidLow}{1.08}
+\newcommand{\hidMidHigh}{1.18}
+\newcommand{\chTrue}{1.51}
+\newcommand{\chRight}{1.46}
+\newcommand{\chWrong}{1.47}
+\newcommand{\wvDrives}{945{,}646}
+\newcommand{\wvDrivesM}{3{,}032}
+\newcommand{\wvAuc}{0.57}
+\newcommand{\wvFhLine}{$-$1.2}
+\newcommand{\wvFhLineCi}{$-$1.7 to $-$0.7}
+\newcommand{\wvFhLineAbs}{1.2}
+\newcommand{\wvFhLineAbsCi}{0.7 to 1.7}
+\newcommand{\wvBhLine}{$-$0.4}
+\newcommand{\wvBhLineCi}{$-$0.9 to +0.2}
+\newcommand{\wvBhLineAbs}{0.4}
+\newcommand{\wvBhLineAbsCi}{-0.2 to 0.9}
+\newcommand{\wvRunLine}{3.3}
+\newcommand{\wvRunLineCi}{1.9 to 4.8}
+\newcommand{\wvRunShare}{35\%}
+\newcommand{\wvMidLow}{5}
+\newcommand{\wvMidHigh}{12}
+\newcommand{\wvCornerShare}{53\%}
+\newcommand{\wvBest}{2.0}
+\newcommand{\wvMidGain}{1.7}
+\newcommand{\wvSide}{0.4}
+\newcommand{\wvSideCi}{0.3 to 0.5}
+\newcommand{\wvRuleDiag}{$-$0.01}
+\newcommand{\wvRuleLine}{$-$0.13}
+\newcommand{\wvRuleOther}{+0.19}
+\newcommand{\dN}{430{,}239}
+\newcommand{\dWithout}{2.7}
+\newcommand{\dWith}{1.9}
+\newcommand{\dMoved}{0.5}
+\newcommand{\dLineWith}{1.3}
+\newcommand{\dLineWithCi}{0.7 to 1.8}
+\newcommand{\dLineWithout}{1.8}
+\newcommand{\dWonShort}{61\%}
+\newcommand{\dWonDeep}{48\%}
+\newcommand{\dMidShort}{13\%}
+\newcommand{\dMidDeep}{31\%}
+\newcommand{\dOddsMed}{1.17}
+\newcommand{\dOddsNinety}{1.60}
+\newcommand{\plN}{53}
+\newcommand{\plEasy}{Lleyton Hewitt}
+\newcommand{\plEasyLoss}{0.853}
+\newcommand{\plHard}{Roger Federer}
+\newcommand{\plHardLoss}{1.001}
+\newcommand{\plDjoLoss}{0.977}
+\newcommand{\plDjoAcc}{51\%}
+\newcommand{\plDjoSelf}{0.015}
+\newcommand{\plDjoMatches}{573}
+\newcommand{\plDjoRank}{40}
+\newcommand{\plFedLoss}{1.001}
+\newcommand{\plFedAcc}{49\%}
+\newcommand{\plFedSelf}{0.012}
+\newcommand{\plFedMatches}{745}
+\newcommand{\plFedRank}{53}
+\newcommand{\plNadLoss}{0.970}
+\newcommand{\plNadAcc}{52\%}
+\newcommand{\plNadSelf}{0.029}
+\newcommand{\plNadMatches}{427}
+\newcommand{\plNadRank}{36}
+\newcommand{\plAlcLoss}{0.949}
+\newcommand{\plAlcAcc}{55\%}
+\newcommand{\plAlcSelf}{0.015}
+\newcommand{\plAlcMatches}{241}
+\newcommand{\plAlcRank}{19}
+\newcommand{\plSinLoss}{0.973}
+\newcommand{\plSinAcc}{51\%}
+\newcommand{\plSinSelf}{0.015}
+\newcommand{\plSinMatches}{320}
+\newcommand{\plSinRank}{39}
+\newcommand{\plSelfMean}{0.019}
+\newcommand{\pvLow}{0.7}
+\newcommand{\pvHigh}{1.8}
+\newcommand{\pvN}{12}
+\newcommand{\pvDjo}{1.2}
+\newcommand{\pvDjoCi}{1.1 to 1.4}
+\newcommand{\pvDjoWon}{54.1}
+\newcommand{\pvFed}{1.6}
+\newcommand{\pvFedCi}{1.4 to 1.8}
+\newcommand{\pvFedWon}{52.0}
+\newcommand{\pvNad}{1.3}
+\newcommand{\pvNadCi}{1.1 to 1.5}
+\newcommand{\pvNadWon}{55.2}
+\newcommand{\gAll}{999}
+\newcommand{\gAllLoss}{1.027}
+\newcommand{\gAllCi}{1.001 to 1.055}
+\newcommand{\gAllAcc}{49\%}
+\newcommand{\gAllGap}{+0.040}
+\newcommand{\gAllGapCi}{0.019 to 0.061}
+\newcommand{\gAllTableGap}{$-$0.009}
+\newcommand{\gAllTableGapCi}{$-$0.027 to +0.010}
+\newcommand{\gAsk}{299}
+\newcommand{\gAnon}{+0.004 ($-$0.011 to +0.019)}
+\newcommand{\gHigh}{$-$0.011 ($-$0.026 to +0.005)}
+\newcommand{\gRates}{$-$0.010 ($-$0.030 to +0.011)}
+\newcommand{\gExamples}{$-$0.015 ($-$0.032 to +0.001)}
+\newcommand{\gGapLow}{0.034}
+\newcommand{\gGapHigh}{0.053}
+\newcommand{\gSaidHabits}{86\%}
+\newcommand{\gSwap}{80}
+\newcommand{\gNoise}{0.038}
+\newcommand{\gFaithFac}{38\%}
+\newcommand{\gFaithFacCi}{28\% to 49\%}
+\newcommand{\gFaithFacChance}{33\%}
+\newcommand{\gOther}{50}
+\newcommand{\gOtherNamedWord}{once}
+\newcommand{\gBefore}{+0.039}
+\newcommand{\gBeforeCi}{0.015 to 0.063}
+\newcommand{\gBeforeN}{780}
+\newcommand{\gAfter}{+0.042}
+\newcommand{\gAfterCi}{0.002 to 0.083}
+\newcommand{\gAfterN}{219}
+\newcommand{\gMixHabits}{68\%}
+\newcommand{\gMixMoved}{0.039}
+\newcommand{\gCountHabits}{75\%}
+\newcommand{\gPlainHabits}{85\%}
+\newcommand{\gQuestions}{4{,}524}
+\newcommand{\gNetPlain}{58}
+\newcommand{\gNetAgain}{62}
+\newcommand{\gNetNospin}{42}
+\newcommand{\gNetCheck}{19}
+\newcommand{\gAngle}{6.4}
+\newcommand{\gClear}{9.7}
+\newcommand{\gReach}{19.0}
+\newcommand{\gSpeed}{84}
+\newcommand{\gHighN}{23}
+\newcommand{\gHighLost}{44}
+\newcommand{\gHighNet}{10}
+\newcommand{\gSameAim}{32}
+\newcommand{\gSameChance}{31}
+\newcommand{\gSaysMiddle}{0}
+\newcommand{\fBalls}{67}
+\newcommand{\fSeen}{51}
+\newcommand{\aMid}{75\%}
+\newcommand{\aLow}{1.15}
+\newcommand{\aHigh}{1.38}
+\newcommand{\aGuess}{1.10}
+\newcommand{\aOwn}{0.74}
+\newcommand{\aOwnCi}{0.61 to 0.87}
+\newcommand{\aShaken}{57\%}
+\newcommand{\aToldLow}{0.95}
+\newcommand{\aToldHigh}{1.02}
+\newcommand{\cFh}{46\%}
+\newcommand{\cMid}{33\%}
+\newcommand{\cBh}{21\%}
+\newcommand{\aProMid}{31\%}
+\newcommand{\fHits}{145}
+\newcommand{\fMine}{78}
+\newcommand{\fRallies}{27}
+\newcommand{\cPlayed}{6.1}
+\newcommand{\cPlayedN}{51}
+\newcommand{\errHeight}{2~cm}
+\newcommand{\errAcross}{16~cm}
+\newcommand{\errDepth}{21~cm}
+\newcommand{\errIn}{0.8~km/h}
+\newcommand{\errOut}{2.6~km/h}
+\newcommand{\errLift}{0.9\textdegree}
+\newcommand{\errDir}{4.1\textdegree}
+\newcommand{\errNin}{16}
+\newcommand{\errNout}{5}
+\newcommand{\errSide}{1.3~m}
+\newcommand{\cSims}{100}
+\newcommand{\cAim}{7.1}
+\newcommand{\cLand}{6.9}
+\newcommand{\cNoneAim}{5.9}
+\newcommand{\cBestDepth}{7.5}
+\newcommand{\cFlatFrom}{6.5}
+\newcommand{\cFlatTo}{8.5}
+\newcommand{\cTooDeep}{9}
+\newcommand{\cDeepLow}{5.3}
+\newcommand{\cDeepHigh}{8.3}
+\newcommand{\cDeeperShare}{80\%}
+\newcommand{\cDirHold}{58\%}
+\newcommand{\cMidLow}{1\%}
+\newcommand{\cMidHigh}{92\%}
+\newcommand{\cScatter}{0.78}
+\newcommand{\cShortDeep}{0.53}
+\newcommand{\cShortLow}{6.3}
+\newcommand{\cShortHigh}{7.2}
+\newcommand{\cAsideLow}{14\%}
+\newcommand{\cAsideHigh}{58\%}
+\newcommand{\exLow}{47\%}
+\newcommand{\exHigh}{53\%}
+\newcommand{\exBoth}{All}
+\newcommand{\exSide}{7}
+\newcommand{\exGpt}{56\%}
+\newcommand{\exMeLow}{49\%}
+\newcommand{\exMeHigh}{54\%}
+\newcommand{\exMeBoth}{7}
+\newcommand{\exMeSide}{12}
+\newcommand{\exMeSame}{59}
+\newcommand{\efSideF}{43\%}
+\newcommand{\efSideB}{25\%}
+\newcommand{\efOwnF}{28\%}
+\newcommand{\efOwnB}{38\%}
+\newcommand{\efGru}{2}

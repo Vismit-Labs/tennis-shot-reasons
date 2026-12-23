@@ -1,0 +1,413 @@
+\begin{thebibliography}{50}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Amoukou et~al.(2021)Amoukou, Brunel, and
+  Sala{\"u}n]{amoukou2021accurate}
+Salim~I. Amoukou, Nicolas J-B. Brunel, and Tangi Sala{\"u}n.
+\newblock Accurate {Shapley} values for explaining tree-based models.
+\newblock arXiv:2106.03820, 2021.
+
+\bibitem[Anderson et~al.(2025)Anderson, Rosen, Rust, and
+  Wong]{anderson2025disequilibrium}
+Axel Anderson, Jeremy Rosen, John Rust, and Kin-Ping Wong.
+\newblock Disequilibrium play in tennis.
+\newblock \emph{Journal of Political Economy}, 133\penalty0 (1):\penalty0
+  190--251, 2025.
+\newblock \doi{10.1086/732529}.
+
+\bibitem[Au et~al.(2022)Au, Herbinger, Stachl, Bischl, and
+  Casalicchio]{au2022grouped}
+Quay Au, Julia Herbinger, Clemens Stachl, Bernd Bischl, and Giuseppe
+  Casalicchio.
+\newblock Grouped feature importance and combined features effect plot.
+\newblock \emph{Data Mining and Knowledge Discovery}, 36\penalty0 (4):\penalty0
+  1401--1450, 2022.
+\newblock \doi{10.1007/s10618-022-00840-5}.
+
+\bibitem[Breiman(2001{\natexlab{a}})]{breiman2001cultures}
+Leo Breiman.
+\newblock Statistical modeling: The two cultures (with comments and a rejoinder
+  by the author).
+\newblock \emph{Statistical Science}, 16\penalty0 (3):\penalty0 199--231,
+  2001{\natexlab{a}}.
+\newblock \doi{10.1214/ss/1009213726}.
+
+\bibitem[Breiman(2001{\natexlab{b}})]{breiman2001forests}
+Leo Breiman.
+\newblock Random forests.
+\newblock \emph{Machine Learning}, 45\penalty0 (1):\penalty0 5--32,
+  2001{\natexlab{b}}.
+\newblock \doi{10.1023/A:1010933404324}.
+
+\bibitem[Cai et~al.(2026)Cai, Sun, Wu, and Chen]{cai2026hierarchy}
+Chao-Wei Cai, Min-Te Sun, Sheng~Kuang Wu, and Hung-Hsuan Chen.
+\newblock From shots to rallies to sets: Hierarchy-aligned multi-task learning
+  for next-shot prediction in racket sports.
+\newblock arXiv preprint arXiv:2611.15529, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.15529}.
+
+\bibitem[Chan et~al.(2021)Chan, Fearing, Fernandes, and
+  Kovalchik]{chan2021intention}
+Timothy C.~Y. Chan, Douglas~S. Fearing, Craig Fernandes, and Stephanie
+  Kovalchik.
+\newblock A {Markov} process approach to untangling intention versus execution
+  in tennis.
+\newblock arXiv preprint arXiv:2110.01527, 2021.
+\newblock URL \url{https://arxiv.org/abs/2110.01527}.
+
+\bibitem[Chen and Guestrin(2016)]{chen2016xgboost}
+Tianqi Chen and Carlos Guestrin.
+\newblock {XGBoost}: A scalable tree boosting system.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, pages 785--794. ACM, 2016.
+\newblock \doi{10.1145/2939672.2939785}.
+
+\bibitem[Chernozhukov et~al.(2018)Chernozhukov, Chetverikov, Demirer, Duflo,
+  Hansen, Newey, and Robins]{chernozhukov2018dml}
+Victor Chernozhukov, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian
+  Hansen, Whitney Newey, and James Robins.
+\newblock Double/debiased machine learning for treatment and structural
+  parameters.
+\newblock \emph{The Econometrics Journal}, 21\penalty0 (1):\penalty0 C1--C68,
+  2018.
+\newblock \doi{10.1111/ectj.12097}.
+
+\bibitem[Cho et~al.(2014)Cho, van Merri{\"e}nboer, Gulcehre, Bahdanau,
+  Bougares, Schwenk, and Bengio]{cho2014gru}
+Kyunghyun Cho, Bart van Merri{\"e}nboer, Caglar Gulcehre, Dzmitry Bahdanau,
+  Fethi Bougares, Holger Schwenk, and Yoshua Bengio.
+\newblock Learning phrase representations using {RNN} encoder--decoder for
+  statistical machine translation.
+\newblock In \emph{Proceedings of the 2014 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 1724--1734, Doha, Qatar, 2014.
+  Association for Computational Linguistics.
+\newblock \doi{10.3115/v1/D14-1179}.
+
+\bibitem[Cross and Lindsey(2014)]{cross2014drag}
+Rod Cross and Crawford Lindsey.
+\newblock Measurements of drag and lift on tennis balls in flight.
+\newblock \emph{Sports Engineering}, 17\penalty0 (2):\penalty0 89--96, 2014.
+\newblock \doi{10.1007/s12283-013-0144-9}.
+
+\bibitem[Dud{\'\i}k et~al.(2014)Dud{\'\i}k, Erhan, Langford, and
+  Li]{dudik2014doubly}
+Miroslav Dud{\'\i}k, Dumitru Erhan, John Langford, and Lihong Li.
+\newblock Doubly robust policy evaluation and optimization.
+\newblock \emph{Statistical Science}, 29\penalty0 (4):\penalty0 485--511, 2014.
+\newblock \doi{10.1214/14-STS500}.
+
+\bibitem[Fernando et~al.(2019)Fernando, Denman, Sridharan, and
+  Fookes]{fernando2019memory}
+Tharindu Fernando, Simon Denman, Sridha Sridharan, and Clinton Fookes.
+\newblock Memory augmented deep generative models for forecasting the next shot
+  location in tennis.
+\newblock arXiv preprint arXiv:1901.05123, 2019.
+\newblock URL \url{https://arxiv.org/abs/1901.05123}.
+
+\bibitem[Fisher et~al.(2019)Fisher, Rudin, and Dominici]{fisher2019models}
+Aaron Fisher, Cynthia Rudin, and Francesca Dominici.
+\newblock All models are wrong, but many are useful: Learning a variable's
+  importance by studying an entire class of prediction models simultaneously.
+\newblock \emph{Journal of Machine Learning Research}, 20\penalty0
+  (177):\penalty0 1--81, 2019.
+\newblock URL \url{https://www.jmlr.org/papers/v20/18-760.html}.
+
+\bibitem[Gauriot et~al.(2023)Gauriot, Page, and
+  Wooders]{gauriot2023equilibrium}
+Romain Gauriot, Lionel Page, and John Wooders.
+\newblock Expertise, gender, and equilibrium play.
+\newblock \emph{Quantitative Economics}, 14\penalty0 (3):\penalty0 981--1020,
+  2023.
+\newblock \doi{10.3982/QE1563}.
+
+\bibitem[Geurts et~al.(2006)Geurts, Ernst, and Wehenkel]{geurts2006extra}
+Pierre Geurts, Damien Ernst, and Louis Wehenkel.
+\newblock Extremely randomized trees.
+\newblock \emph{Machine Learning}, 63\penalty0 (1):\penalty0 3--42, 2006.
+\newblock \doi{10.1007/s10994-006-6226-1}.
+
+\bibitem[Gossard et~al.(2025)Gossard, Ziegler, and Zell]{gossard2025tt3d}
+Thomas Gossard, Andreas Ziegler, and Andreas Zell.
+\newblock {TT3D}: Table tennis {3D} reconstruction.
+\newblock arXiv preprint arXiv:2504.10035, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.10035}.
+
+\bibitem[Hooker et~al.(2021)Hooker, Mentch, and Zhou]{hooker2021permutation}
+Giles Hooker, Lucas Mentch, and Siyu Zhou.
+\newblock Unrestricted permutation forces extrapolation: Variable importance
+  requires at least one more model, or there is no free variable importance.
+\newblock \emph{Statistics and Computing}, 31\penalty0 (6):\penalty0 82, 2021.
+\newblock \doi{10.1007/s11222-021-10057-z}.
+
+\bibitem[Hwang et~al.(2025)Hwang, Bell, Fonseca, Pliatsika, Stoyanovich, and
+  Whang]{hwang2025shap}
+Hyunseung Hwang, Andrew Bell, Joao Fonseca, Venetia Pliatsika, Julia
+  Stoyanovich, and Steven~Euijong Whang.
+\newblock {SHAP}-based explanations are sensitive to feature representation.
+\newblock arXiv:2505.08345, 2025.
+
+\bibitem[Janzing et~al.(2020)Janzing, Minorics, and
+  Bloebaum]{janzing2020causal}
+Dominik Janzing, Lenon Minorics, and Patrick Bloebaum.
+\newblock Feature relevance quantification in explainable {AI}: A causal
+  problem.
+\newblock In \emph{Proceedings of the Twenty Third International Conference on
+  Artificial Intelligence and Statistics}, volume 108 of \emph{Proceedings of
+  Machine Learning Research}, pages 2907--2916. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v108/janzing20a.html}.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and
+  Liu]{ke2017lightgbm}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu.
+\newblock {LightGBM}: A highly efficient gradient boosting decision tree.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL
+  \url{https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}.
+
+\bibitem[Kovalchik et~al.(2020)Kovalchik, Ingram, Weeratunga, and
+  Goncu]{kovalchik2020vonCramm}
+Stephanie Kovalchik, Martin Ingram, Kokum Weeratunga, and Cagatay Goncu.
+\newblock {Space-Time VON CRAMM: Evaluating Decision-Making in Tennis with
+  Variational generatiON of Complete Resolution Arcs via Mixture Modeling}.
+\newblock arXiv preprint arXiv:2005.12853, 2020.
+\newblock URL \url{https://arxiv.org/abs/2005.12853}.
+
+\bibitem[Krishna et~al.(2022)Krishna, Han, Gu, Wu, Jabbari, and
+  Lakkaraju]{krishna2022disagreement}
+Satyapriya Krishna, Tessa Han, Alex Gu, Steven Wu, Shahin Jabbari, and
+  Himabindu Lakkaraju.
+\newblock The disagreement problem in explainable machine learning: A
+  practitioner's perspective.
+\newblock arXiv preprint arXiv:2202.01602, 2022.
+\newblock URL \url{https://arxiv.org/abs/2202.01602}.
+
+\bibitem[Li and Lu(2026)]{li2026nextshot}
+Qizhe Li and Junbiao Lu.
+\newblock What matters for predicting the next tennis shot? {L}ocal context and
+  multi-attribute modeling.
+\newblock arXiv preprint arXiv:2611.35059, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.35059}.
+
+\bibitem[Liu and Wang(2022)]{liu2022monotrack}
+Paul Liu and Jui-Hsien Wang.
+\newblock {MonoTrack}: Shuttle trajectory reconstruction from monocular
+  badminton video.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR) Workshops}, pages 3513--3522, 2022.
+\newblock URL
+  \url{https://openaccess.thecvf.com/content/CVPR2022W/CVSports/html/Liu_MonoTrack_Shuttle_Trajectory_Reconstruction_From_Monocular_Badminton_Video_CVPRW_2022_paper.html}.
+
+\bibitem[Lundberg and Lee(2017)]{lundberg2017shap}
+Scott~M. Lundberg and Su-In Lee.
+\newblock A unified approach to interpreting model predictions.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL
+  \url{https://papers.nips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}.
+
+\bibitem[Madsen et~al.(2024)Madsen, Chandar, and
+  Reddy]{madsen2024selfexplanations}
+Andreas Madsen, Sarath Chandar, and Siva Reddy.
+\newblock Are self-explanations from large language models faithful?
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2024}, pages 295--337, Bangkok, Thailand, 2024. Association for
+  Computational Linguistics.
+\newblock \doi{10.18653/v1/2024.findings-acl.19}.
+
+\bibitem[Mart{\'\i}nez-Gallego et~al.(2013)Mart{\'\i}nez-Gallego, Guzm{\'a}n,
+  James, Pers, Ram{\'o}n-Llin, and Vuckovic]{martinezgallego2013movement}
+Rafael Mart{\'\i}nez-Gallego, Jos{\'e}~F. Guzm{\'a}n, Nic James, Janez Pers,
+  Jes{\'u}s Ram{\'o}n-Llin, and Goran Vuckovic.
+\newblock Movement characteristics of elite tennis players on hard courts with
+  respect to the direction of ground strokes.
+\newblock \emph{Journal of Sports Science and Medicine}, 12\penalty0
+  (2):\penalty0 275--281, 2013.
+
+\bibitem[Matton et~al.(2025)Matton, Ness, Guttag, and
+  K{\i}c{\i}man]{matton2025walk}
+Katie Matton, Robert~Osazuwa Ness, John Guttag, and Emre K{\i}c{\i}man.
+\newblock Walk the talk? {M}easuring the faithfulness of large language model
+  explanations.
+\newblock arXiv:2504.14150, 2025.
+
+\bibitem[Micci-Barreca(2001)]{micci2001encoding}
+Daniele Micci-Barreca.
+\newblock A preprocessing scheme for high-cardinality categorical attributes in
+  classification and prediction problems.
+\newblock \emph{ACM SIGKDD Explorations Newsletter}, 3\penalty0 (1):\penalty0
+  27--32, 2001.
+\newblock \doi{10.1145/507533.507538}.
+
+\bibitem[M{\"u}ller et~al.(2023)M{\"u}ller, Toborek, Beckh, Jakobs, Bauckhage,
+  and Welke]{muller2023rashomon}
+Sebastian M{\"u}ller, Vanessa Toborek, Katharina Beckh, Matthias Jakobs,
+  Christian Bauckhage, and Pascal Welke.
+\newblock An empirical evaluation of the {Rashomon} effect in explainable
+  machine learning.
+\newblock arXiv preprint arXiv:2306.15786, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.15786}.
+\newblock Accepted at ECML/PKDD 2023.
+
+\bibitem[Nori et~al.(2019)Nori, Jenkins, Koch, and
+  Caruana]{nori2019interpretml}
+H.~Nori, S.~Jenkins, P.~Koch, and R.~Caruana.
+\newblock {InterpretML}: A unified framework for machine learning
+  interpretability.
+\newblock arXiv preprint arXiv:1909.09223, 2019.
+\newblock URL \url{https://arxiv.org/abs/1909.09223}.
+
+\bibitem[{OpenAI}(2026)]{openai2026gpt54}
+{OpenAI}.
+\newblock Introducing {GPT}-5.4.
+\newblock \url{https://openai.com/index/introducing-gpt-5-4/}, March 2026.
+\newblock Model page with knowledge cutoff:
+  \url{https://developers.openai.com/api/docs/models/gpt-5.4}.
+
+\bibitem[Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion,
+  Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos,
+  Cournapeau, Brucher, Perrot, and Duchesnay]{pedregosa2011scikit}
+Fabian Pedregosa, Ga{\"e}l Varoquaux, Alexandre Gramfort, Vincent Michel,
+  Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron
+  Weiss, Vincent Dubourg, Jake Vanderplas, Alexandre Passos, David Cournapeau,
+  Matthieu Brucher, Matthieu Perrot, and {\'E}douard Duchesnay.
+\newblock Scikit-learn: Machine learning in {Python}.
+\newblock \emph{Journal of Machine Learning Research}, 12\penalty0
+  (85):\penalty0 2825--2830, 2011.
+\newblock URL \url{https://www.jmlr.org/papers/v12/pedregosa11a.html}.
+
+\bibitem[Prokhorenkova et~al.(2018)Prokhorenkova, Gusev, Vorobev, Dorogush, and
+  Gulin]{prokhorenkova2018catboost}
+Liudmila Prokhorenkova, Gleb Gusev, Aleksandr Vorobev, Anna~Veronika Dorogush,
+  and Andrey Gulin.
+\newblock {CatBoost}: Unbiased boosting with categorical features.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~31, 2018.
+\newblock URL
+  \url{https://papers.nips.cc/paper_files/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}.
+
+\bibitem[Robins et~al.(1994)Robins, Rotnitzky, and Zhao]{robins1994aipw}
+James~M. Robins, Andrea Rotnitzky, and Lue~Ping Zhao.
+\newblock Estimation of regression coefficients when some regressors are not
+  always observed.
+\newblock \emph{Journal of the American Statistical Association}, 89\penalty0
+  (427):\penalty0 846--866, 1994.
+\newblock \doi{10.1080/01621459.1994.10476818}.
+
+\bibitem[Sackmann(2013)]{sackmann2013mcp}
+Jeff Sackmann.
+\newblock {The Tennis Abstract Match Charting Project}.
+\newblock GitHub repository, 2013.
+\newblock URL
+  \url{https://github.com/JeffSackmann/tennis_MatchChartingProject}.
+\newblock Data set, updated continuously, licence CC BY-NC-SA 4.0.
+
+\bibitem[Sandholtz et~al.(2026)Sandholtz, Hanson, Hager, Kovalchik, and
+  Fellingham]{sandholtz2026aiming}
+Nathan Sandholtz, Ryan Hanson, Ronald~L. Hager, Stephanie Kovalchik, and
+  Gilbert~W. Fellingham.
+\newblock Stated, realized, and optimal aiming strategies for the tennis serve:
+  Experimental evidence from collegiate athletes.
+\newblock arXiv preprint arXiv:2607.28500, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.28500}.
+
+\bibitem[Shapley(1953)]{shapley1953value}
+L.~S. Shapley.
+\newblock A value for {$n$}-person games.
+\newblock In \emph{Contributions to the Theory of Games ({AM-28}), Volume
+  {II}}, pages 307--318. Princeton University Press, 1953.
+\newblock \doi{10.1515/9781400881970-018}.
+
+\bibitem[{\v{S}}t{\v{e}}p{\'a}nek(1988)]{stepanek1988lob}
+Anton{\'\i}n {\v{S}}t{\v{e}}p{\'a}nek.
+\newblock The aerodynamics of tennis balls---the topspin lob.
+\newblock \emph{American Journal of Physics}, 56\penalty0 (2):\penalty0
+  138--142, 1988.
+\newblock \doi{10.1119/1.15692}.
+
+\bibitem[Strobl et~al.(2008)Strobl, Boulesteix, Kneib, Augustin, and
+  Zeileis]{strobl2008conditional}
+Carolin Strobl, Anne-Laure Boulesteix, Thomas Kneib, Thomas Augustin, and Achim
+  Zeileis.
+\newblock Conditional variable importance for random forests.
+\newblock \emph{BMC Bioinformatics}, 9\penalty0 (1):\penalty0 307, 2008.
+\newblock \doi{10.1186/1471-2105-9-307}.
+
+\bibitem[{Thackshanaramana B}(2026)]{thackshanaramana2026hypothesis}
+{Thackshanaramana B}.
+\newblock Hypothesis class determines explanation: Why accurate models disagree
+  on feature attribution.
+\newblock arXiv preprint arXiv:2603.15821, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.15821}.
+
+\bibitem[Turpin et~al.(2023)Turpin, Michael, Perez, and
+  Bowman]{turpin2023unfaithful}
+Miles Turpin, Julian Michael, Ethan Perez, and Samuel Bowman.
+\newblock Language models don't always say what they think: Unfaithful
+  explanations in chain-of-thought prompting.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, pages 74952--74965, 2023.
+\newblock \doi{10.52202/075280-3275}.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL
+  \url{https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}.
+
+\bibitem[Walker and Wooders(2001)]{walker2001minimax}
+Mark Walker and John Wooders.
+\newblock Minimax play at {W}imbledon.
+\newblock \emph{American Economic Review}, 91\penalty0 (5):\penalty0
+  1521--1538, 2001.
+\newblock \doi{10.1257/aer.91.5.1521}.
+
+\bibitem[Wang et~al.(2022)Wang, Shuai, Chang, and Peng]{wang2022shuttlenet}
+Wei-Yao Wang, Hong-Han Shuai, Kai-Shiang Chang, and Wen-Chih Peng.
+\newblock {ShuttleNet}: Position-aware fusion of rally progress and player
+  styles for stroke forecasting in badminton.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  36\penalty0 (4):\penalty0 4219--4227, 2022.
+\newblock \doi{10.1609/aaai.v36i4.20341}.
+
+\bibitem[Watson et~al.(2022)Watson, Awwad Shiekh~Hasan, and
+  Al~Moubayed]{watson2022agree}
+Matthew Watson, Bashar Awwad Shiekh~Hasan, and Noura Al~Moubayed.
+\newblock Agree to disagree: When deep learning models with identical
+  architectures produce distinct explanations.
+\newblock In \emph{Proceedings of the IEEE/CVF Winter Conference on
+  Applications of Computer Vision}, 2022.
+\newblock \doi{10.1109/WACV51458.2022.00159}.
+
+\bibitem[Wei et~al.(2016)Wei, Lucey, Morgan, and Sridharan]{wei2016forecasting}
+Xinyu Wei, Patrick Lucey, Stuart Morgan, and Sridha Sridharan.
+\newblock Forecasting the next shot location in tennis using fine-grained
+  spatiotemporal tracking data.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering},
+  28\penalty0 (11):\penalty0 2988--2997, 2016.
+\newblock \doi{10.1109/TKDE.2016.2594787}.
+
+\bibitem[Zhao et~al.(2019)Zhao, Small, and Bhattacharya]{zhao2019sensitivity}
+Qingyuan Zhao, Dylan~S. Small, and Bhaswar~B. Bhattacharya.
+\newblock Sensitivity analysis for inverse probability weighting estimators via
+  the percentile bootstrap.
+\newblock \emph{Journal of the Royal Statistical Society: Series B},
+  81\penalty0 (4):\penalty0 735--761, 2019.
+\newblock \doi{10.1111/rssb.12327}.
+
+\bibitem[Zhu and Naikar(2026)]{zhu2026serve}
+Ying Zhu and Ruthuparna Naikar.
+\newblock Predicting tennis serve directions with machine learning.
+\newblock arXiv preprint arXiv:2602.22527, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.22527}.
+
+\end{thebibliography}

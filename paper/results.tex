@@ -1,0 +1,195 @@
+\section{How well can the direction be forecast?}
+\label{sec:forecast}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{models}
+\caption{Log loss of every model on shots from 2023 to 2026, with 95\% intervals from drawing whole matches again, and the share of right first guesses. Naive Bayes is off the scale (\mBayesLoss{} for men, \wBayesLoss{} for women). Guessing each class with probability one third would give 1.099.}
+\label{fig:models}
+\end{figure}
+
+Always naming the most common direction is right for \mSharesAcc{} of the men's shots. The frequency table by stroke and incoming side reaches \mTableAcc, the best single model \mGruAcc{} and the mean of five models \mMixAcc{} (Figure~\ref{fig:models}, Table~\ref{tab:models}). In log loss, the step from the table to the best model is \mGruOverTable{} (95\% interval \mGruOverTableCi), and the step from logistic regression is \mGruOverLogit{} (\mGruOverLogitCi).
+
+\textbf{The best models are very different and nearly equal.} The three networks and the four kinds of boosted trees end within \mTopSpread{} nats of each other for men and \wTopSpread{} for women, with the networks ahead in both tours. Training again on other matches moves a model by about \seedSd{} nats (standard deviation over \seedN{} trainings).
+A random search over twelve settings each improved LightGBM by \tuneLgb{} nats and found nothing better for the MLP.
+
+\textbf{The result repeats for women.} Their shots are harder to forecast: the table is right for \wTableAcc{} and the best model for \wMlpAcc. The order of the models is nearly the same (rank correlation \rankTours).
+Models also carry over between the tours, at a cost of about 0.01 nats. Trained on men and applied to women, LightGBM reaches \transMwLgb{} nats, against \wLgbLoss{} for its twin trained on women. The other way round it reaches \transWmLgb, against \mLgbLoss.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{learning}
+\caption{What makes the forecast better. (a)~More training shots; bars show the range over three draws of matches (one draw at 100{,}000 and 300{,}000). (b)~Knowing more of the earlier shots (LightGBM). (c)~The number of the hitter's matches in the training years.}
+\label{fig:learning}
+\end{figure}
+
+\textbf{More of the same data helps a little.} Figure~\ref{fig:learning}a goes from 3{,}000 to 600{,}000 training shots. With few shots, logistic regression and LightGBM are ahead. The networks pass LightGBM only between 300{,}000 and 600{,}000 shots.
+With all \fullShots{} decisions before 2022, \fullTimes{} times as many, LightGBM improves by \fullLgb{} nats, the MLP by \fullMlp{} and the GRU by \fullGru, to \fullBest. That is about as much as separates the best from the worst of the seven best models.
+Knowing the opponent's last shot and the hitter's own last shot brings most of what memory can bring (Figure~\ref{fig:learning}\curvePanelB), in line with \citet{li2026nextshot}. No model we tried gets below \floorLoss{} nats. The charts hold no positions and no speeds, and we expect that a better forecast would need them.
+
+\textbf{Unknown players are forecast nearly as well.} For hitters without a single match in the training years, the GRU reaches \strGruNever{} nats and the table \strTableNever. For hitters with more than thirty matches the figures are \strGruMany{} and \strTableMany{} (Figure~\ref{fig:learning}\curvePanelC). Appendix~\ref{app:cuts} gives the scores by year, surface, stroke and length of rally.
+
+\section{What do the forecasts rest on?}
+\label{sec:reasons}
+
+\subsection{Columns and factors}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{columns}
+\caption{Three ways to weigh the factors, for LightGBM. (a)~Permuting the columns of a factor, and exchanging the whole factor with the shared columns looked up again. (b)~Leaving the factor out and training again, with the shares of players and habits given as distances from the average player in the same situation. The scales differ.}
+\label{fig:columns}
+\end{figure}
+
+Permute the columns that describe the players, and LightGBM loses \rawPlayers{} nats. That would make the players the most important factor. Permute the column with the incoming side, and it loses next to nothing (\rawSide). Exchange the players themselves, and the loss is \facPlayers. Exchange the incoming side, and it is \facSide{} (Figure~\ref{fig:columns}a). The columns with players' shares carry the stroke and the side with them, and permuting them destroys all three. Permuting only between shots with the same stroke from the same side gives \alikePlayers{} for the players, which agrees with the exchange. It cannot weigh stroke and side themselves.
+
+Training again without a factor asks what the factor knows that no other does (Figure~\ref{fig:columns}b). Without the players a new model loses \ablPlayers{} nats, because today's habits fill in for them. Without the incoming side it loses \ablSide, because the stroke tells much of it. The incoming ball has the largest share of its own (\ablBall), then the stroke (\ablStroke) and today's habits (\ablHabits).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{reasons}
+\caption{Rise in log loss, in thousandths of a nat, when one whole factor is exchanged between shots. The last column is the mean over the models trained on women's charts. Tables and naive Bayes are left out: the former do not use most factors, the latter forecasts too badly.}
+\label{fig:reasons}
+\end{figure}
+
+\subsection{Factors over many shots}
+
+Figure~\ref{fig:reasons} shows \reasonsModels{} models of all families. They rank the factors much alike (mean rank correlation \reasonsRank). The stroke comes first, then the side and the kind of the incoming ball, the hitter's own last shot, today's habits and the players. The same order holds for the mean over the models of the women's charts.
+
+What do these factors say? Table~\ref{tab:effects} sets one of them to a fixed value and leaves the rest of each shot as it was. A ball to the forehand side is forecast to go back along the forehand diagonal in \efSideF{} of cases, a ball to the backhand side in \efSideB. After a shot to one diagonal the next one goes there less often: \efOwnF{} for the forehand diagonal if the hitter's last ball went there, \efOwnB{} if it went to the other side.
+
+\begin{table}[t]
+\centering\small
+\caption{What the leading factors say. Forecast shares of the three directions (\%) when one factor is set to a value and everything else stays, averaged over 20{,}000 test drives from the fifth shot of a rally on (LightGBM; the GRU differs by \efGru{} points at most).}
+\label{tab:effects}
+\input{effects_table}
+\end{table}
+
+Score, momentum, physical load and conditions add next to nothing: together \restSum{} nats in LightGBM, against \facStroke{} for the stroke alone. Being break point down, having won five points in a row or having hit three hundred shots moves the forecast shares by one point in a hundred or less. This is about \emph{where} the ball goes. It says nothing about how well it is hit.
+
+\subsection{Same forecast, same reason?}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{agreement}
+\caption{First factors compared where two models have the same first guess with probabilities within 0.02. All models are asked with the same draws. (a)~Every pair of models. (b)~Mean over pairs of the best models, against chance (white mark), and one kind of model trained again on other matches. Top: whole factors, seven models. Below: single columns, the five of them that take columns.}
+\label{fig:agreement}
+\end{figure}
+
+For single shots the first factor is most often the incoming side or the stroke (Table~\ref{tab:first}). Take the seven best models, the three networks and the four kinds of boosted trees. Two of them with the same forecast name the same first factor for \agTop{} of shots (95\% interval \agTopCi; \agPairLow{} to \agPairHigh{} shots for a pair). Chance would give \agChance. Boosted trees agree with each other for \agTrees, networks for \agNets, and trees with networks for \agTreesNets{} (Figure~\ref{fig:agreement}a).
+One kind of model trained again on other matches agrees with itself for \agAgain. Two different kinds of model thus agree almost as often as one kind trained twice.
+
+The Shapley values are estimates. Asked a second time with new draws, one model names the same first factor for \agTwice{} of shots, so a single answer is uncertain in about one shot out of five. The comparison between models does not suffer from this, since they share the draws: putting two runs together leaves their agreement at \agBoth. In the \agClearShare{} of shots where the first factor stands clear of the second by twice its error in both models, they name the same one in \agClear.
+
+We asked the usual way, by single columns, on 1{,}000 of these shots, and compared the five best models that take columns (the boosted trees and the MLP). Two of them name the same first column for \agCol{} of shots, where chance gives \agColChance{} and one kind trained again agrees with itself for \agColAgain. The columns named most are the direction of the hitter's own last shot and the columns with the player's shares. Adding the values up within each factor brings agreement to \agSum, but chance now gives \agSumChance, because the players come first in \sumPlayers{} of shots. When whole factors are exchanged, they come first in \facPlayersFirst.
+
+\textbf{One shot as an example.} Figure~\ref{fig:shotpro} shows a shot by Novak Djokovic against Carlos Alcaraz in 2025, a forehand from his forehand side. All twelve models expect the forehand diagonal, with \exLow{} to \exHigh, and that is where the ball went. \exBoth{} of the twelve name the incoming side and the stroke as the two main reasons. GPT-5.4 expects the same direction with \exGpt, but names today's habits first.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{shot_pro}
+\caption{One shot of the test set, seen by twelve models and GPT-5.4: Novak Djokovic, forehand from his forehand side, against Carlos Alcaraz in 2025. (a)~Every line is one model, and its width is the probability of that direction; the boxes give the mean of the twelve. (b)~The probabilities of each model and its three factors with the largest Shapley values. The scene is drawn: the charts hold no positions, and the player is the author's 3D figure, not Djokovic.}
+\label{fig:shotpro}
+\end{figure}
+
+\subsection{Known reasons}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{truth}
+\caption{Real situations, simulated players whose rules we wrote. Top: share of shots for which a model's first factor (or first factor after adding up columns) is the one that the rule itself gives when asked in the same way. Dashed: a perfect copy of the rule, asked as briefly as the models. Bottom: rise in log loss credited to who is playing, which no rule looks at. The true value is zero.}
+\label{fig:truth}
+\end{figure}
+
+Eleven models learned from the choices of each simulated player, and we asked them for their reasons (Figure~\ref{fig:truth}, Table~\ref{tab:truth}). With whole factors, they name the rule's own first factor for \trGeoFac{} of the shots of the first player, \trBodyFac{} of the second and \trPatFac{} of the third (means over \trGeoN{} models, without naive Bayes). A perfect copy of the rule, asked as briefly, gets \trGeoCopy, \trBodyCopy{} and \trPatCopy. With columns added up, the figures are \trGeoCol, \trBodyCol{} and \trPatCol, against \trGeoColCopy, \trBodyColCopy{} and \trPatColCopy. For the first factor of a single shot, both ways thus come close to the best possible mark, and columns a little closer for the third player.
+
+The two ways differ in what they credit to who is playing. No rule looks at the players, so the right answer is zero. Exchanging the players changes the log loss of these ten models by \trAllRisePlHigh{} nats at most. Permuting their columns raises it for nearly all of them, by up to \trAllRawPlHigh{} nats, most of all for models made of trees. For single shots, columns give the players up to \trAllColPlHigh{} of all weight, whole factors \trAllPlHigh{} at most. We think that the models use a player's share with this stroke as a stand-in for the stroke itself, and the usual way books that use under the player's name.
+
+A bad forecaster gives bad reasons. Naive Bayes, far behind in log loss, names the right first factor for only \trGeoBayes{} of the first player's shots.
+
+\section{Does the direction matter?}
+\label{sec:value}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{value}
+\caption{Points won by the hitter in 100, by direction and situation: doubly robust estimates with 95\% intervals. The short bar is the plain share for men. Baseline drives, nobody at the net, 2019 to 2026. In the two situations on the left and right of the middle column, the shot straight ahead is ``down the line''.}
+\label{fig:value}
+\end{figure}
+
+What follows describes what happened after shots in each direction, adjusted for everything the charts hold. The value model tells won from lost points only weakly (area under the curve \vAuc), as one should expect from a single shot of a rally. For scale: professional men win 50 of 100 points in which they hit such a drive, Djokovic \pvDjoWon.
+
+\textbf{The two sides are close.} Take the two plain corner situations, a forehand from the forehand side and a backhand from the backhand side, together \vCornerShare{} of the \vDrives{} drives by men. With the forehand, the ball down the line is followed by \vFhLineAbs{} fewer points won in 100 than the ball along the diagonal (95\% interval \vFhLineAbsCi). With the backhand the difference is \vBhLineAbs{} (\vBhLineAbsCi). For women the figures are \wvFhLineAbs{} and \wvBhLineAbs. A player who mixes two options in balance should win equally often with both. These averages are close to that, but averages can hide opposite differences, and for the server's first groundstroke, with the depth of the return known, down the line is ahead by \dLineWith{} (\dLineWithCi).
+
+\textbf{One difference is larger.} When a player runs around the backhand and hits a forehand from the backhand side, the ball down the line is followed by \vRunLine{} more points in 100 than the ball along the diagonal (\vRunLineCi), and \wvRunLine{} for women. Men hit it in \vRunShare{} of these cases.
+
+\textbf{The middle wins less, and is often not chosen.} In every situation it is followed by \vMidLow{} to \vMidHigh{} fewer points in 100 than the better side. But after a short return the server's next shot goes to the middle in \dMidShort{} of cases, and after a deep one in \dMidDeep. A good part of these balls went there because the hitter was under pressure.
+
+\textbf{There is little to gain from the other side.} Sending every ball to the best of the three directions would add \vBest{} points in 100 by the value model. Most of that, \vMidGain, comes from taking balls out of the middle, which is not a choice that a hurried player has. Moving only the balls that went to a side, and only to the better side, adds \vSide{} (\vSideCi) for men and \wvSide{} for women. Simple rules do no better. Always the diagonal: \vRuleDiag. Always down the line: \vRuleLine. Always the other side than one's last shot: \vRuleOther{} (Table~\ref{tab:rules}).
+
+\textbf{None of this is safe from hidden factors.} Take a factor that we know. When the depth of the return is hidden from the models, the apparent gain for the server's next shot rises from \dWith{} to \dWithout{} points in 100, and the difference between line and diagonal grows by \dMoved.
+Knowing the depth changes the odds of the played direction by a factor of \dOddsMed{} in the middle case and \dOddsNinety{} in one case of ten.
+ In the worst case, a hidden factor needs much less to undo our results: \hidFh{} for the forehand from the forehand side, \hidBh{} for the backhand from the backhand side, \hidRun{} for the forehand from the backhand side, and \hidMidLow{} to \hidMidHigh{} for the deficit of the middle. A factor as strong as return depth could thus produce every one of these differences, if it worked in the most damaging way.
+
+Errors without a noted direction matter less. If all of them had gone down the line, the difference for the forehand from the forehand side would be \missFhLow{} instead of \vFhLine; if all had gone along the diagonal, \missFhHigh.
+
+\subsection*{The great players}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{players}
+\caption{Players with at least sixty charted matches, each judged by models that never saw the match. (a)~Log loss, and how much it improves with everything that says who plays: shares of hitter and opponent, handedness, today's habits. (b)~Rise in log loss, in thousandths, when one whole factor is exchanged.}
+\label{fig:players}
+\end{figure}
+
+The players whom the amateur admires differ little in how well their shots can be forecast. Of \plN{} players with at least sixty charted matches, counted from the easiest, Djokovic is number \plDjoRank, Nadal \plNadRank{} and Federer \plFedRank{} (Figure~\ref{fig:players}a, Table~\ref{tab:players}). The extremes are \plEasy{} (log loss \plEasyLoss) and \plHard{} (\plHardLoss). Everything that says who plays is worth \plSelfMean{} nats on average, \plNadSelf{} for Nadal and \plFedSelf{} for Federer. The leading factors are the same for all of them (Figure~\ref{fig:players}b).
+
+By the value model, each of the \pvN{} great players in Table~\ref{tab:players} could have won \pvLow{} to \pvHigh{} more points in 100 of his baseline drives by taking the better direction wherever it adds more than one point: \pvDjo{} for Djokovic, \pvNad{} for Nadal and \pvFed{} for Federer. As for all men, this includes balls taken out of the middle, and hidden factors could explain all of it. Great players may well see something that the charts do not hold.
+
+\section{A language model as analyst and coach}
+\label{sec:gpt}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{gpt}
+\caption{GPT-5.4. (a)~Log loss under different ways of asking, beside trained models on the same \gAsk{} shots (below the line); the top row uses all \gAll{} shots. (b)~How far the forecast moves (total variation distance) when one whole factor comes from another shot. Dashed: the same question asked twice. (c)~Where the 67 shots it recommends to the amateur would land.}
+\label{fig:gpt}
+\end{figure}
+
+\textbf{It forecasts no better than the frequency table.} On \gAll{} shots GPT-5.4 has a log loss of \gAllLoss{} (\gAllCi) and is right for \gAllAcc. The gap to the frequency table is \gAllTableGap{} (\gAllTableGapCi), and to the MLP \gAllGap{} (\gAllGapCi). On \gAsk{} of these shots we changed the conditions. Taking the names away changed the log loss by \gAnon, high reasoning effort by \gHigh, base rates from 600{,}000 earlier shots by \gRates, and 24 worked examples by \gExamples. The gap to the MLP stayed between \gGapLow{} and \gGapHigh. For matches played after its training data ended the gap is \gAfter{} (\gAfterCi, \gAfterN{} shots), before that \gBefore{} (\gBeforeCi), so we cannot tell whether it had seen any of them.
+
+\textbf{It leans on today's habits.} Its forecast moves most when the habits, the stroke or the incoming side change, and the last two act through the habits line, which changes with them (Figure~\ref{fig:gpt}b). The kind of the incoming ball and the hitter's own last shot, which every trained model uses, move its answer no more than asking the same question twice.
+
+\textbf{Its stated reason says little about the shot.} GPT-5.4 names today's habits first in \gSaidHabits{} of cases. When whole factors are exchanged, the factor it named first is the one that moves its answer most in \gFaithFac{} of \gSwap{} shots (\gFaithFacCi), and \gFaithFacChance{} would match if stated and measured reasons came from different shots. In \gOther{} shots something other than today's habits moved it most; it named that factor \gOtherNamedWord. The form of the question plays a part. With the twelve lines in random order its forecast hardly moves (\gMixMoved, against \gNoise{} for the same question asked twice), but it names the habits first in \gMixHabits{} of cases instead of \gPlainHabits. With the habits given as counts instead of shares the figure is \gCountHabits.
+
+\textbf{As a coach it does not check its figures.} For each of the amateur's 67 balls it chose one of eleven shots and named speed and launch angle. We flew these shots with a spin that suits the chosen way of hitting, since we had not asked for one. \gNetPlain{} went into the net, and \gNetNospin{} would have done so without any spin. Its angle was \gAngle\textdegree{} on average; at its own speeds \gClear\textdegree{} would have cleared the net and \gReach\textdegree{} reached the target. Told to work out the flight first, and given more reasoning effort, it netted \gNetCheck{} of 67. With high effort it ran out of its 12{,}000 tokens for \gHighLost{} balls, and \gHighNet{} of the \gHighN{} remaining shots went into the net. Its target was that of the physics coach for \gSameAim{} balls; chance would give \gSameChance.
+
+\section{One amateur}
+\label{sec:amateur}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{amateur}
+\caption{(a)~The amateur's 67 balls: where he met them, where the \fSeen{} shots that the film shows would land, and where the physics coach would send each ball. (b)~Shares of the three directions. The rows for professionals are the mean of what six models expect from them off the same balls; Nadal is shown mirrored.}
+\label{fig:amateur}
+\end{figure}
+
+\textbf{Models of professionals do not know him.} He sent \aMid{} of the \fSeen{} shots that we can see to the middle, the inner 40\% of the court. The models expect about a third from an average professional and little else from Djokovic, Federer or Nadal (Figure~\ref{fig:amateur}). Their log loss on his shots is \aLow{} to \aHigh, no better than a plain guess (\aGuess). When we tell them what he did with the same stroke from the same side in his other rallies, through the inputs meant for habits in this match, they improve to \aToldLow{} to \aToldHigh. His plain shares from the other rallies, with nothing about the ball, give \aOwn{} (\aOwnCi). The direction of his shots carries an error of \errDir, about \errSide{} at the far end. Shaking them once more by that error would lower the share of the middle to \aShaken, so the error is more likely to have hidden middle balls than to have made them.
+
+\textbf{One ball as an example.} Figure~\ref{fig:shotme} shows a backhand from his backhand side. The twelve models expect a professional to hit it cross-court, to the backhand diagonal, with \exMeLow{} to \exMeHigh, above all because of the incoming side. The physics coach would play cross-court as well, in \exMeSame{} of 100 sets of assumptions. GPT-5.4 gives the same advice, but its own figures send the ball into the net. He hit it to the middle.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{shot_me}
+\caption{One filmed ball of the amateur. (a)~Every line is one model, asked what an average professional would do off this ball; the boxes give the mean of the twelve. Dashed: his own shot, from the video. (b)~The probabilities of each model and its three factors with the largest Shapley values, averaged over the circumstances that the film does not show; then what the physics coach advises, what GPT-5.4 advises, and what he did. The place where he met the ball comes from the video; the player is the author's 3D figure.}
+\label{fig:shotme}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{coach}
+\caption{The physics coach under \cSims{} sets of assumptions. (a)~How often it says ``middle'', by how much his shots are assumed to scatter. (b)~The depth it asks for, by what a short ball is assumed to cost; the line is where his own shots land. (c)~Points won by the depth aimed at, averaged over the balls, for the usual cost of a short ball and for none.}
+\label{fig:coach}
+\end{figure}
+
+\textbf{The coach's advice hangs on its assumptions.} With our first guess for each assumption, the coach sends \cFh{} of the balls to the forehand diagonal, \cMid{} to the middle and \cBh{} to the backhand diagonal, and lets them land \cLand~m past the net on average; his own land at \cPlayed~m. Over \cSims{} sets of assumptions, the share of the middle runs from \cMidLow{} to \cMidHigh{} (the central 95\%), mostly with how much his shots are assumed to scatter to the side (correlation \cScatter; Figure~\ref{fig:coach}a). The depth runs from \cDeepLow{} to \cDeepHigh~m. It grows with the cost of a short ball (Figure~\ref{fig:coach}b), and if a short ball costs nothing the best aim is \cNoneAim~m. In \cDeeperShare{} of the sets the coach wants the ball deeper than he played it, which is a hint and not a finding. For the ball in the middle of the ranking, the same target comes out in \cDirHold{} of the sets. One thing holds in every set: aiming near the baseline is a bad idea for him. With our first guess, aiming at 10.5~m costs him \cTooDeep{} points in 100 against the best depth.

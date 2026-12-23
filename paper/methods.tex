@@ -1,0 +1,113 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Professional matches}
+
+The Match Charting Project \citep{sackmann2013mcp} is a collection of professional matches charted by volunteers, shot by shot, in a fixed notation. Every shot carries a letter for the stroke, a digit for the direction and marks for approach shots, for the depth of returns and for how the rally ended. We use one fixed snapshot (commit \texttt{4d704cee}, 9~December 2026): the men's charts for the main study, the women's for a repetition of the forecasts, the reasons and the values.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{court}
+\caption{The three classes of direction for a right-handed hitter, seen from above. By the charting instructions, the direction is where the ball crossed, or would have crossed, the far baseline, and the middle is a little more than one third of the court (shaded). From the forehand side, the shot to the backhand diagonal goes straight ahead, ``down the line''. From the backhand side it is the shot to the forehand diagonal. For left-handers the picture is mirrored.}
+\label{fig:court}
+\end{figure}
+
+A \emph{decision} is a rally shot from the server's first groundstroke on, that is, from the third shot of a point. We keep it when the direction of the shot and of the incoming ball were both charted. That leaves \mDecisions{} decisions from \mMatches{} men's matches (\mYearA--\mYearB) and \wDecisions{} from \wMatches{} women's matches. The target has three classes (Figure~\ref{fig:court}), stated in the hitter's own frame with left-handers mirrored: \emph{forehand diagonal}, \emph{middle} and \emph{backhand diagonal}. They make up \mShareA, \mShareB{} and \mShareC{} of the men's decisions. Direction is where the ball went. Whether the hitter aimed there is not on record.
+
+Direction is missing for \mMissAll{} of all shots from the third on, and more often when the shot was an error (\mMissUnf{} of unforced and \mMissFor{} of forced errors) than when it stayed in play (\mMissIn). This hardly touches the forecasts. Section~\ref{sec:value} bounds its effect on the values.
+
+\subsection{One amateur on video}
+
+The second source is one person, the author: a right-handed club player, 1.83~m tall, filmed with a phone from behind the court for eleven minutes. The film holds \fRallies{} one-against-one rallies with \fHits{} strokes, of which \fMine{} are his. Of these, \fBalls{} answer a ball that the other player had hit, and for \fSeen{} of them the film shows which way his shot left the racket. A second clip of two minutes from the other end gave the times of eleven strokes of the other player, who appears in this study only through the times and places of the ball.
+
+\section{Methods}
+\label{sec:methods}
+
+We wrote down the questions, the split by years, the models, the twelve factors and the measures before fitting anything. We did not register this plan, and the public repository was made when the study was finished, so its history does not show the order. Appendix~\ref{app:changes} lists every later change.
+
+\subsection{The forecasting task}
+
+We forecast the direction of a shot, \emph{given the stroke}. Matches up to 2021 are for training, 2022 for tuning, 2023 to 2026 for testing. Whole matches always stay on one side of a split. The models learn from the same \mTrain{} shots (\mTrainM{} complete matches drawn at random from the \mEarlier{} decisions before 2022), are tuned on \mVal{} shots and are judged on \mTest{} shots from \mTestM{} matches. The nearest neighbours use fewer (Appendix~\ref{app:models}).
+
+The inputs are the stroke and what is on record before the ball is struck, in the twelve factors of Table~\ref{tab:factors}. Two factors need a word. \emph{Players} holds the hitter's own shares of the three directions with this stroke from this side in earlier years, the same shares for shots played against this opponent, and the share of points each of them wins. All of it comes from training matches. For a training shot, the match it belongs to is left out. Shares are drawn towards the average player with the weight of 60 shots, so a player nobody has seen before counts as average. \emph{Habits in this match} holds the hitter's shares with this stroke from this side so far in the match.
+
+\begin{table}[t]
+\centering\small
+\caption{The twelve factors, fixed before any model was fitted. A slice is a shot with backspin; a drive is a normal groundstroke; an approach is a shot after which the player moves to the net.}
+\label{tab:factors}
+\begin{tabular}{@{}lp{0.70\linewidth}@{}}
+\toprule
+Factor & What it holds \\
+\midrule
+Incoming side & side to which the incoming ball goes, in the hitter's frame \\
+Incoming ball & stroke it was hit with, depth of return, opponent approaching or at the net \\
+Stroke used & forehand or backhand; drive, slice, volley, lob or drop shot \\
+Own last shot & stroke and direction of the hitter's previous shot, approach \\
+Earlier rally & stroke and direction of the two shots before that \\
+Serve and rally length & number of the shot in the point, who served, first or second serve, its direction, side of the court \\
+Score & points, games, sets, break and game points, tie-break \\
+Momentum & last point, share of the last five points won \\
+Physical load & shots in the last rally and the last five, shots and points so far \\
+Conditions & surface, Grand Slam or not, best of three or five, year \\
+Habits in this match & shares of the three directions so far with this stroke from this side \\
+Players & the same shares for the hitter, and for shots against this opponent, in earlier years; strength of both; handedness \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models and scores}
+
+We compare seventeen models. Three are tables: the overall shares, a frequency table by stroke and incoming side, and a backed-off Markov table that looks up to four shots back. Three are classical: naive Bayes, logistic regression with interactions chosen by hand, and $k$ nearest neighbours. Four are a single tree, two averages of trees and an additive model: a decision tree, a random forest \citep{breiman2001forests}, extremely randomised trees \citep{geurts2006extra} and the explainable boosting machine \citep{nori2019interpretml}. Four are boosted trees: the histogram version of scikit-learn \citep{pedregosa2011scikit}, XGBoost \citep{chen2016xgboost}, LightGBM \citep{ke2017lightgbm} and CatBoost \citep{prokhorenkova2018catboost}. Three are neural networks: a multilayer perceptron (MLP), a gated recurrent network \citep[GRU;][]{cho2014gru} and a transformer \citep{vaswani2017attention}, the last two reading the raw sequence of up to fourteen earlier shots. All are open source. Appendix~\ref{app:models} lists the settings. We also score the plain mean of the five models that did best in the tuning year (\mixMembers).
+
+The main measure is the log loss, in nats; guessing each class with probability one third gives $\ln 3 = 1.099$. We add accuracy, macro F1, the Brier score and the expected calibration error. Intervals are 95\% bootstrap intervals over whole matches, because shots within a match are not independent, and differences between models are paired. For the language model's hit rates we resample shots, and for the amateur rallies.
+
+\subsection{Asking a model for its reasons}
+\label{sec:asking}
+
+\paragraph{Exchanging factors, not columns.}
+The usual way to weigh an input is to shuffle (permute) its columns between shots and to see how much the forecast suffers \citep{breiman2001forests,fisher2019models}. Here that can mislead. The column ``share of cross-court balls with this stroke from this side'' is a fact about the player \emph{and} about the stroke and the side. Shuffle it, and the model gets a share that belongs to another stroke. The loss then rises for a reason that has nothing to do with who is playing. Any encoding of a combination of categories has this property.
+
+We therefore treat the look-up of shares as part of the model and exchange the raw factor in front of it. Let $f=(f_1,\dots,f_{12})$ be the factors of a shot and $x=g(f)$ the columns the model sees. To exchange the players, we put another pair of players into this shot and look up \emph{their} shares for \emph{this} stroke from \emph{this} side. To exchange the habits, we take over another hitter's match up to that moment and read off what had been played with this stroke from this side. To exchange the stroke, we change the stroke and look up the same player's shares for the new one. When nothing is exchanged, $g$ gives back every column exactly; we tested this on 20{,}000 shots.
+
+\paragraph{Reasons over many shots.}
+For each factor we permute its values between shots of the same rally length and record the rise in log loss, over \nGlob{} test shots (30{,}000 for the two forests, 12{,}000 for the nearest neighbours). Two checks ask related questions. One permutes only between shots that also share the stroke and the incoming side, so that no unlikely combinations arise \citep{strobl2008conditional,hooker2021permutation}. The other leaves the factor out and trains LightGBM again, which shows what the factor knows that no other does.
+
+\paragraph{Reasons for single shots.}
+For \nLocal{} test shots we compute Shapley values \citep{shapley1953value,lundberg2017shap} of the twelve factors for the log odds of one direction, the first guess of the mean of five models, so that every model explains the same thing. The nearest neighbours are too slow for enough passes and are left out. We take shots from the fifth of a rally on, which have a full history; they are \lateShare{} of the test shots. The estimate starts from a random other shot, hands over the factors of the shot in question one by one in random order, and goes back in the reverse order: 64 passes for each shot, 32 for the two forests. The \emph{first factor} is the one with the largest absolute value.
+
+\paragraph{Agreement and its yardsticks.}
+Two models can only be blamed for different reasons when they say the same thing. We compare first factors where two models have the same first guess and probabilities for it within 0.02. All models are asked with the same random draws, so that a difference comes from the models and not from the draws. Two yardsticks go with the result: the agreement that chance would give, from how often each model names each factor, and the agreement of one kind of model with itself after training on other matches. We also ask the usual way, with the \nCols{} single columns in place of the factors and as many passes.
+
+\subsection{Simulated players whose reasons are known}
+\label{sec:known}
+
+Agreement does not show that a reason is right. We therefore keep the real situations and let simulated players choose the direction by rules that we wrote. The first goes by geometry: side, stroke, own last shot. The second plays to the middle when tired or under pressure and to a side when in form. The third breaks patterns and goes on with what has been played today. None of them looks at who is playing. Eleven models learn from 200{,}000 of their shots.
+
+We mark the models in two ways. First, by weight that goes to factors which the rule never reads; here nothing depends on the method of explanation. Second, by whether the model's first factor (from whole factors, or from columns added up) for \tShots{} shots is the one that the rule itself gives when asked in the same way, with ten times as many passes. A perfect copy of the rule, asked as briefly as the models and with other draws, shows the best mark that anybody could get.
+
+\subsection{Does the direction matter?}
+\label{sec:valuemethod}
+
+For baseline drives with nobody at the net we ask how often the hitter wins the point with each direction. A model $Q(x,a)$ estimates the chance of winning the point from situation $x$ with direction $a$, and a second model $e(x,a)$ how often professionals hit to $a$ there. Both are LightGBM models, cross-fitted over four parts by match \citep{chernozhukov2018dml}. The doubly robust score of a rule $\pi$ for a shot $i$ \citep{robins1994aipw,dudik2014doubly} is
+\begin{equation}
+  \Gamma_i(\pi)=\sum_a \pi(a\mid x_i)\,Q(x_i,a)+\frac{\pi(a_i\mid x_i)}{\max\{e(x_i,a_i),0.02\}}\bigl(w_i-Q(x_i,a_i)\bigr),
+\end{equation}
+where $w_i$ is 1 if the hitter won the point. Its mean is the share of points won if this one shot followed $\pi$ and play went on as usual. Some rules look at the shot that was played, for example ``move balls that went to a side to the better side and leave the rest''. For a rule that puts $d(x,a)$ in the place of $a$, the score of the gain is
+\begin{equation}
+  \mathbf{1}\{d(x_i,a_i)\neq a_i\}\bigl(Q(x_i,d(x_i,a_i))-w_i\bigr)+\sum_{b}\mathbf{1}\{a_i=b\}\,\frac{\sum_{a\neq b:\,d(x_i,a)=b}e(x_i,a)}{\max\{e(x_i,b),0.02\}}\bigl(w_i-Q(x_i,b)\bigr).
+\end{equation}
+On outcomes drawn from a known model the estimator finds the true gain, also when $Q$ is spoilt on purpose.
+
+These numbers are causal effects only if the charts hold everything that drives both the direction and the outcome. They do not: positions and ball speed are missing. We test how much that could matter in two ways. One hides a factor that is on record, the depth of the return, and compares the results for the server's next shot. The other lets an unseen factor multiply the odds of each direction by up to $\Lambda$, in the worst way for the result, and asks from which $\Lambda$ on a difference could vanish \citep{zhao2019sensitivity}.
+
+\subsection{A language model}
+
+GPT-5.4 \citep{openai2026gpt54} read the same shots as twelve numbered lines of plain text, one for each factor, with the players' names. It gave a probability for each direction, named the three lines that weighed most, and gave its reason in one sentence. We asked it about \gAll{} of the explained test shots, and about \gAsk{} of them again under changed conditions: without names, with high reasoning effort, with base rates from earlier years in the prompt, and with 24 worked examples. For \gSwap{} shots we exchanged one whole factor at a time, as for the other models, and measured how far the forecast moved (total variation distance, from 0 to 1). When a factor changes what is known about habits or players, those lines change with it. The same question asked twice shows how far a forecast moves by itself. Appendix~\ref{app:gpt} gives the prompt and the settings.
+
+\subsection{From video to the flight of the ball}
+
+A camera model fitted to the court lines gives the ray to the ball in each frame. Between two strokes the ball flies under gravity, air drag and spin, so a short stretch of rays fixes the whole flight in three dimensions. We estimate the error by shaking the picture positions and the camera with their own residuals and fitting again. No bounce or speed was checked against a measured one. Appendix~\ref{app:film} gives the steps.
+
+\subsection{A physics coach}
+
+For each ball the amateur answered, a simple coach tries drives to three targets (cross-court, middle, down the line) in up to three ways of hitting, each at seven depths from 4.5 to 10.5~m past the net, and a short angle and a lob. Every try differs a little, as shots do: 3.0\textdegree{} to either side, 1.7\textdegree{} up and down, 5.5\% in speed, and more when the ball was high, low, fast or far away. The ball flies by the same equations as in the reconstruction. A shot scores by how often it lands in, how far it makes the other player run, how much a short ball invites an attack, and how much time it leaves the hitter himself. The size of the scatter, how fast club players run, and what a short ball or a good position is worth are assumptions. We draw all twelve of them at random from wide ranges, \cSims{} times, and ask which parts of the advice survive.

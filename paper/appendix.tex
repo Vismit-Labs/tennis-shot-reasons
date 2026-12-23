@@ -1,0 +1,79 @@
+\section{Changes after the plan}
+\label{app:changes}
+
+The plan was written before any model was fitted. These changes came later. With the one exception in item~\ref{it:ebm}, no model, setting or input was changed after its score on the test years was known.
+
+\begin{enumerate}
+\item The $k$ nearest neighbours learn from 100{,}000 shots and are tested on 200{,}000, for lack of memory.
+\item The plan said that factors would be shuffled. On first results this gave the players far too much weight. We exchange whole factors instead and report the plain version beside it (Figure~\ref{fig:columns}).
+\item The plan did not fix how many shots would be explained. A first run with 1{,}000 shots and 32 passes was too noisy; we use \nLocal{} shots and 64 passes. Only shots from the fifth of a rally on are explained.
+\item The language model was added as an eighteenth reader.
+\item The value of a direction is estimated on 2019 to 2026.
+\item The women's charts were added as a repetition. The forecasts, the reasons, their agreement and the values were repeated, with the same settings. The simulated players, the great players, the language model and the effect of return depth were not.
+\item A check of the code led to repairs, and everything was then computed again from the charts. Three spellings of the notation had cut some rallies short (1\% more decisions, most of them Nadal's in early 2014). A few points and matches were in the files twice. The handedness of a player now follows the majority of his charts. Rules that look at the played shot got their own score, the second formula of Section~\ref{sec:valuemethod}. No log loss in Table~\ref{tab:models} moved by more than \auditMove{}\auditMoveBut. The questions to the language model had been written before; a few shares in them differ slightly from those that the other models saw.
+\item \label{it:ebm} Explainable boosting was first run without pairs of inputs, to save time. After its score was known, we let it find 20 pairs by itself.
+\item A critical reading of a draft led to further changes. In the first version of the test with simulated players, the models and the rule had been asked with the same random draws, and the two ways of asking with different numbers of passes, which favoured whole factors. The test was repeated with separate draws and equal numbers. The physics coach had known deep targets only, so that its advice to hit deeper was built in; it now chooses among seven depths. Thirteen shots of the amateur that leave the picture had been counted with a direction that the film does not show; they are left out. The bounds for hidden factors, the exchange of whole factors for the language model, the training on all earlier decisions and the measurement of chance agreement were added.
+\item The plan had a further part on the author's own training sessions. It is not reported here.
+\end{enumerate}
+
+\section{Model settings}
+\label{app:models}
+
+All models learn from the same shots and stop, where they can, on the log loss of the tuning year. We did not search widely.
+A random search over twelve settings each, judged on the tuning year, gave LightGBM \tuneLgb{} nats on the test years and no better MLP than the one we used.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}lp{0.68\linewidth}@{}}
+\toprule
+Model & Setting \\
+\midrule
+Overall shares & shares of the three classes in the training shots \\
+Frequency table & stroke by incoming side, drawn towards the overall shares with weight 20 \\
+Markov table & six tables from stroke and side up to four shots back, each drawn towards the next shorter one \\
+Naive Bayes & amounts cut into ten bins, one pseudo-count \\
+Logistic regression & categories as indicators, eight pairs and one triple of them, ridge penalty from two values \\
+$k$ nearest neighbours & weighted Euclidean distance, $k$ from 100, 200, 400; 100{,}000 training shots \\
+Decision tree & at least 200, 500 or 1{,}200 shots in a leaf \\
+Random forest & 200 trees, half of the shots for each, 30\% of the columns at each split, at least 25 shots in a leaf \\
+Extra trees & 200 trees, 50\% of the columns, at least 25 shots in a leaf \\
+Explainable boosting & 20 pairs of its own finding, two outer bags \\
+Histogram boosting & learning rate 0.08, up to 400 rounds, 31 leaves \\
+XGBoost & learning rate 0.06, up to 900 rounds, depth 6 \\
+LightGBM & learning rate 0.05, up to 1{,}200 rounds, 47 leaves \\
+CatBoost & learning rate 0.08, up to 1{,}200 rounds, depth 6 \\
+MLP & two hidden layers of 192, embeddings of 6 for each category, dropout 0.15, 8 epochs \\
+GRU & 96 units over up to 14 earlier shots, then two layers, 6 epochs \\
+Transformer & two layers, four heads, width 64, over the same shots, 6 epochs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{From phone video to ball flights}
+\label{app:film}
+
+\begin{enumerate}
+\item \emph{Camera.} Focal length, one lens distortion term, position and orientation follow from the white lines of the court, whose sizes are known, by robust least squares.
+\item \emph{Ball in the picture.} Small moving blobs are linked over neighbouring frames into tracks. Hits are found from the sound and from the turn of the tracks, and checked by eye.
+\item \emph{Flight.} For each hit, the way in (through its bounce) and the first part of the way out are fitted together. The unknowns are the place and time of the hit, both velocities and the spin. The model has gravity, air drag (coefficient 0.53) and lift from spin with $C_L = 1/(2.1 + v/v_{\mathrm{spin}})$, close to the form in \citet{stepanek1988lob}. The way in is seen in \errNin{} frames on average, the way out in \errNout. Where the picture says little, the fit leans on weak assumptions: a speed off the racket near 68~km/h (standard deviation 20) and moderate topspin.
+\item \emph{Error.} We add noise with the size of the residuals to the picture positions, shake the camera within its own error, and fit again. The median standard deviations are \errHeight{} for the height of the hit, \errAcross{} across the court, \errDepth{} in depth, \errIn{} for the incoming speed, \errOut{} for the outgoing speed, \errLift{} for the launch angle and \errDir{} for its direction. At the far end the last figure means about \errSide{} sideways. These errors hold within the model; they do not cover a wrong drag coefficient, for example.
+\end{enumerate}
+
+\section{Questions to the language model}
+\label{app:gpt}
+
+We asked GPT-5.4 through the Responses interface of Azure OpenAI on 23~December 2026, \gQuestions{} questions in seven rounds, each question alone and without memory of the others. Reasoning effort was low for all questions unless the text says otherwise, with at most 3{,}000 tokens for an answer, 12{,}000 with high effort and 30{,}000 for the coach told to work out the flight. Answers had to follow a fixed form (three probabilities, three line numbers, one sentence). The maker gives 31~August 2025 as the end of its training data \citep{openai2026gpt54}.
+
+The instruction for the forecasts:
+
+\begin{quote}\small
+You are an analyst of men's professional singles. You read a description of one moment in a rally and say where the hitter sends the ball. The description has twelve numbered lines; `he' is the hitter. Give the probability of each of three directions: the corner diagonally opposite his forehand side, the middle of the court, the corner diagonally opposite his backhand side. The three must add up to 1 and should be honest probabilities, not a verdict. Then name the three lines that weighed most in your answer, the weightiest first, by their numbers, and give the reason in one sentence of at most 25 words.
+\end{quote}
+
+One of the descriptions:
+
+\begin{quote}\footnotesize\input{gpt_example}\unskip\end{quote}
+
+For the exchange of a whole factor, a second shot was drawn at random and the factor's value taken from it. Lines that depend on the factor were written again: with another stroke, lines 11 and 12 give the same player's shares for that stroke. For the coach, each question described the ball (height, place, incoming speed, the way he had to run, where the other player stood) and listed eleven shots to choose from, ten of them called ``deep''. The instruction named his height, his usual speed of 79~km/h and the assumed scatter of his shots. The full questions and all answers are in the repository.
+
+\input{appendix_more}

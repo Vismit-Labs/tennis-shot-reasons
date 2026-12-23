@@ -1,0 +1,10 @@
+{
+ "Frequency table": 1.0314670726245652,
+ "Markov table, 4 shots back": 1.0062248941655585,
+ "Logistic regression": 0.9891881404694318,
+ "XGBoost": 0.977534093827998,
+ "LightGBM": 0.9761020263357757,
+ "CatBoost": 0.9771008377511089,
+ "Multilayer perceptron": 0.9743706860017743,
+ "Gated recurrent network": 0.9743305673349847
+}

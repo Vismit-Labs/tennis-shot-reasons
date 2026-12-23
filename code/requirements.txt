@@ -1,0 +1,15 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn==1.9.1
+xgboost==3.5.*
+lightgbm==4.7.*
+catboost==1.2.10
+interpret==0.7.8
+torch==2.16.*
+statsmodels
+matplotlib
+nbformat
+nbclient
+ipykernel
