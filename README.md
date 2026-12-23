@@ -18,7 +18,7 @@ What seventeen models, a language model and a physics coach say about tennis sho
 | Folder | What it holds |
 | --- | --- |
 | `paper/` | LaTeX source, figures, `paper.pdf`. Every number comes from `numbers.tex`, which is written from the result files |
-| `notebooks/` | Seven notebooks with the numbers and figures of each part, already run |
+| `notebooks/` | Seven notebooks with the numbers and figures of each part, already run, and [`08_check_it_yourself.ipynb`](notebooks/08_check_it_yourself.ipynb), which works out the main numbers in a few lines from the small files in `check_data/`. It [opens in Google Colab](https://colab.research.google.com/github/Vismit-Labs/tennis-shot-reasons/blob/main/notebooks/08_check_it_yourself.ipynb), nothing has to be installed |
 | `code/` | Everything that was run, see below |
 | `out/`, `out_w/` | Result files for men and women. Tables with single shots are left out; they are rebuilt from the charts |
 | `gpt/` | The questions to GPT-5.4 and the script that asked them. The answers are in `out/gpt_answers*.json` |
@@ -64,6 +64,7 @@ python3 code/figures.py && python3 code/build_paper.py && python3 code/make_note
 | `make_gpt*.py`, `gpt_eval.py`, `gpt_coach.mjs` | GPT-5.4: questions, scores, stated and measured reasons, its shots flown |
 | `amateur.py`, `run_amateur.py`, `film_export.mjs`, `coach_depth.mjs`, `sure.mjs` | the filmed balls, what models expect, the coach under many sets of assumptions |
 | `scene/render.py`, `scene/explain.py`, `scene/draw.py` | the two pictures of single shots: a still of the 3D scene in 3840 x 2160, where and why for every model, and the drawing on top |
+| `make_checks.py`, `make_check_notebook.py` | the small files and the notebook for checking the main numbers |
 | `paper_numbers.py`, `numbers_more.py`, `paper_tables.py`, `figures.py`, `fig_court.py`, `build_paper.py` | numbers, tables, figures and the PDF |
 
 The pictures in `scene/` also need the web app, running at `http://localhost:4173`.
